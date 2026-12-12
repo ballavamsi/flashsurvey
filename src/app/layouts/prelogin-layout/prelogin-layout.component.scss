@@ -65,6 +65,9 @@
     font-weight: 550;
     color: var(--c-text-2);
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;      // Apple touch target; these sit on every page
     padding: 0.5rem var(--s-3);
     border-radius: var(--r-pill);
     transition:

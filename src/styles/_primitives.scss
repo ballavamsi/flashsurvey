@@ -392,6 +392,15 @@ hr { border-color: var(--c-separator); }
 
   a { color: var(--c-accent); text-underline-offset: 2px; }
 
+  // WCAG 2.5.8 exempts links whose size is constrained by surrounding prose.
+  // A link that is the whole list item is not that case, so give it a real
+  // target without disturbing links set inside a sentence.
+  li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
   hr {
     border: 0;
     border-top: 1px solid var(--c-separator);

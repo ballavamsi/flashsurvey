@@ -1,4 +1,5 @@
 import { ViewPollComponent } from "./../../pages/poll/view-poll/view-poll.component";
+import { LandingComponent } from 'src/app/pages/landing/landing.component';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
@@ -41,6 +42,7 @@ import { StarRatingComponent } from "src/app/components/star-rating/star-rating.
     PrivacyComponent,
     TermsComponent,
     LogoutComponent,
+    LandingComponent,
   ],
   providers: [
     {

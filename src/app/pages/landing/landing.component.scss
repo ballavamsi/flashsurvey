@@ -1,0 +1,87 @@
+@use '../../../styles/type' as t;
+
+:host { display: block; }
+
+.landing { background: var(--c-bg); }
+
+// ---- hero -----------------------------------------------------------------
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--s-8);
+
+  // Depth from two soft washes rather than a gradient slab with a skewed SVG.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(46rem 24rem at 78% -14%, var(--c-accent-wash), transparent 62%),
+      radial-gradient(34rem 20rem at -4% 110%, var(--c-success-wash), transparent 66%);
+    pointer-events: none;
+  }
+}
+
+.hero__inner { position: relative; }
+
+.hero__title {
+  @include t.t-display;
+  margin: 0 0 var(--s-4);
+  max-width: 16ch;
+}
+
+.hero__lead {
+  @include t.t-body;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  margin: 0 0 var(--s-5);
+  max-width: 48ch;
+  color: var(--c-text-2);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-6);
+}
+
+.hero__cta { min-height: 3rem; padding-inline: var(--s-5); }
+
+.hero__ph {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;      // touch target
+  img { display: block; height: auto; max-width: 15.625rem; }
+}
+
+// ---- features -------------------------------------------------------------
+.features {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  padding-block: var(--s-6);
+}
+
+.feature {
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+}
+
+.feature__title { @include t.t-title2; margin: 0 0 var(--s-2); }
+.feature__body  { @include t.t-callout; margin: 0; color: var(--c-text-2); }
+
+// ---- closing --------------------------------------------------------------
+.closing {
+  text-align: center;
+  padding-block: var(--s-7) var(--s-8);
+}
+
+.closing__title { @include t.t-title1; margin: 0 0 var(--s-2); }
+.closing__body {
+  @include t.t-body;
+  margin: 0 auto var(--s-5);
+  max-width: 40ch;
+  color: var(--c-text-2);
+}

@@ -9,14 +9,10 @@ export class LandingComponent implements OnInit {
 
   constructor() { }
 
-  ngOnInit() {
-    var body = document.getElementsByTagName("body")[0];
-    body.classList.add("bg-white");
-  }
+  // body.bg-white was an Argon class, and it forced a white page even in dark
+  // mode. The page paints its own ground from tokens now.
+  ngOnInit(): void {}
 
-  ngOnDestroy(): void {
-    var body = document.getElementsByTagName("body")[0];
-    body.classList.remove("bg-white");
-  }
+  ngOnDestroy(): void {}
 
 }
