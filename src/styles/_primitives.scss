@@ -310,6 +310,108 @@ hr { border-color: var(--c-separator); }
   @keyframes fs-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
+// ---- message page ---------------------------------------------------------
+// One centred card saying what just happened and what to do next. Shared by
+// the logout, thank-you and success routes, which are the same shape.
+.fs-message {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  padding: var(--s-7) var(--s-4);
+}
+
+.fs-message__card {
+  width: 100%;
+  max-width: 34rem;
+  padding: var(--s-6) var(--s-5);
+  text-align: center;
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-3);
+}
+
+.fs-message__mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--c-success-wash);
+  color: var(--c-success);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.fs-message__title {
+  @include t.t-title1;
+  margin: 0 0 var(--s-2);
+}
+
+.fs-message__body {
+  @include t.t-body;
+  margin: 0 auto var(--s-5);
+  max-width: 42ch;
+  color: var(--c-text-2);
+}
+
+.fs-message__actions {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+// ---- prose ----------------------------------------------------------------
+// Long-form content: terms, privacy, about. Measure capped near 65 characters,
+// headings given room, nothing hard-coded.
+.fs-prose {
+  max-width: 68ch;
+  margin-inline: auto;
+  padding-block: var(--s-6) var(--s-8);
+  color: var(--c-text-2);
+
+  h1 { @include t.t-display; color: var(--c-text); margin: 0 0 var(--s-3); }
+  h2 {
+    @include t.t-title2;
+    color: var(--c-text);
+    margin: var(--s-6) 0 var(--s-3);
+  }
+  h3 {
+    @include t.t-title3;
+    color: var(--c-text);
+    margin: var(--s-5) 0 var(--s-2);
+  }
+
+  p, li { @include t.t-body; }
+  p { margin: 0 0 var(--s-4); }
+
+  ul, ol { margin: 0 0 var(--s-4); padding-left: var(--s-5); }
+  li { margin-bottom: var(--s-2); }
+
+  a { color: var(--c-accent); text-underline-offset: 2px; }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--c-separator);
+    margin: var(--s-6) 0;
+  }
+
+  .fs-prose__lead {
+    @include t.t-title3;
+    font-weight: 400;
+    color: var(--c-text-2);
+    margin-bottom: var(--s-5);
+  }
+
+  .fs-prose__meta {
+    @include t.t-footnote;
+    color: var(--c-text-3);
+    margin-bottom: var(--s-6);
+  }
+}
+
 // ---- utility --------------------------------------------------------------
 .fs-muted  { color: var(--c-text-2); }
 .fs-subtle { color: var(--c-text-3); }

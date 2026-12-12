@@ -1,73 +1,50 @@
-<div class="header bg-gradient-green pb-8 pt-5 pt-md-8">
-  <div class="container-fluid">
-    <div class="header-body">
-      <div class="row">
-        <div class="col-xl-12 order-xl-1">
-          <div class="card bg-secondary shadow">
-            <div class="card-header bg-white border-0">
-              <div class="row align-items-center">
-                <div class="col-8">
-                  <h2 class="mb-0 text-success">Awesome!!!</h2>
-                </div>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="pl-lg-4">
-                <div class="row justify-content-md-center">
-                  <div class="col-md-auto">
-                    <div class="row">
-                      <div class="col-md-auto">
-                        <p class="lead">
-                          You have successfully created a <b class="text-capitalize">{{type}}</b>, now only thing left is to share.
-                        </p>
-                      </div>
-                    </div>
-                    <div class="row">
-                      <button type="button" placement="bottom" ngbTooltip="Click here to copy" class="text-unwrap-normal btn btn-outline-default btn-lg btn-block" (click)="onCopyClick('view')"
-                        style="letter-spacing: 2px;">
-                        <span class="btn-inner--text">{{sharinglink}}</span>
-                        <span class="btn-inner--icon right-0 pl-5"><svg style="" matSuffix xmlns="http://www.w3.org/2000/svg"
-                            xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px"
-                            viewBox="0 0 488.3 488.3" width="24px" height="24px" xml:space="preserve">
-                            <g>
-                              <path
-                                d="M314.25,85.4h-227c-21.3,0-38.6,17.3-38.6,38.6v325.7c0,21.3,17.3,38.6,38.6,38.6h227c21.3,0,38.6-17.3,38.6-38.6V124    C352.75,102.7,335.45,85.4,314.25,85.4z M325.75,449.6c0,6.4-5.2,11.6-11.6,11.6h-227c-6.4,0-11.6-5.2-11.6-11.6V124    c0-6.4,5.2-11.6,11.6-11.6h227c6.4,0,11.6,5.2,11.6,11.6V449.6z" />
-                              <path
-                                d="M401.05,0h-227c-21.3,0-38.6,17.3-38.6,38.6c0,7.5,6,13.5,13.5,13.5s13.5-6,13.5-13.5c0-6.4,5.2-11.6,11.6-11.6h227    c6.4,0,11.6,5.2,11.6,11.6v325.7c0,6.4-5.2,11.6-11.6,11.6c-7.5,0-13.5,6-13.5,13.5s6,13.5,13.5,13.5c21.3,0,38.6-17.3,38.6-38.6    V38.6C439.65,17.3,422.35,0,401.05,0z" />
-                            </g>
-                          </svg> </span>
-                      </button>
-                      <a class="btn btn-success" [href]="sharinglink" target="_blank">Open</a>
-                    </div>
-                    <div class="col-md-auto">
-                      <p class="lead">
-                        Use this link to view submitted
-                      </p>
-                    </div>
-                    <div class="row">
-                      <button type="button" placement="bottom" ngbTooltip="Click here to copy" class="text-unwrap-normal btn btn-outline-default btn-lg btn-block" (click)="onCopyClick('results')"
-                        style="letter-spacing: 2px;">
-                        <span class="btn-inner--text">{{resultsLink}}</span>
-                        <span class="btn-inner--icon right-0 pl-5"><svg style="" matSuffix xmlns="http://www.w3.org/2000/svg"
-                            xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px"
-                            viewBox="0 0 488.3 488.3" width="24px" height="24px" xml:space="preserve">
-                            <g>
-                              <path
-                                d="M314.25,85.4h-227c-21.3,0-38.6,17.3-38.6,38.6v325.7c0,21.3,17.3,38.6,38.6,38.6h227c21.3,0,38.6-17.3,38.6-38.6V124    C352.75,102.7,335.45,85.4,314.25,85.4z M325.75,449.6c0,6.4-5.2,11.6-11.6,11.6h-227c-6.4,0-11.6-5.2-11.6-11.6V124    c0-6.4,5.2-11.6,11.6-11.6h227c6.4,0,11.6,5.2,11.6,11.6V449.6z" />
-                              <path
-                                d="M401.05,0h-227c-21.3,0-38.6,17.3-38.6,38.6c0,7.5,6,13.5,13.5,13.5s13.5-6,13.5-13.5c0-6.4,5.2-11.6,11.6-11.6h227    c6.4,0,11.6,5.2,11.6,11.6v325.7c0,6.4-5.2,11.6-11.6,11.6c-7.5,0-13.5,6-13.5,13.5s6,13.5,13.5,13.5c21.3,0,38.6-17.3,38.6-38.6    V38.6C439.65,17.3,422.35,0,401.05,0z" />
-                            </g>
-                          </svg> </span>
-                      </button>
-                      <a class="btn btn-success" [href]="resultsLink" target="_blank">Open</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+<!--
+  Rebuilt on the design system. The link rows were buttons containing an inline
+  48-line SVG; they are now a field-plus-copy pair, which is the pattern people
+  recognise for "here is your link".
+-->
+<div class="fs-message">
+  <div class="fs-message__card success__card fs-materialize">
+    <span class="fs-message__mark" aria-hidden="true">&check;</span>
+    <h2 class="fs-message__title">Your {{ type }} is live</h2>
+    <p class="fs-message__body">
+      Share the first link to collect answers. Keep the second for yourself.
+    </p>
+
+    <div class="share">
+      <label class="share__label" [attr.for]="'shareLink'">Share this to collect answers</label>
+      <div class="share__row">
+        <input class="fs-input share__input" id="shareLink" [value]="sharinglink" readonly
+               (focus)="$any($event.target).select()" />
+        <button type="button" class="fs-btn share__copy" (click)="onCopyClick('view')">
+          {{ copied === 'view' ? 'Copied' : 'Copy' }}
+        </button>
       </div>
+      <a class="share__open" [href]="sharinglink" target="_blank" rel="noopener noreferrer">
+        Open it &rarr;
+      </a>
+    </div>
+
+    <div class="share">
+      <label class="share__label" [attr.for]="'resultsLink'">Your results page</label>
+      <div class="share__row">
+        <input class="fs-input share__input" id="resultsLink" [value]="resultsLink" readonly
+               (focus)="$any($event.target).select()" />
+        <button type="button" class="fs-btn fs-btn--secondary share__copy"
+                (click)="onCopyClick('results')">
+          {{ copied === 'results' ? 'Copied' : 'Copy' }}
+        </button>
+      </div>
+      <a class="share__open" [href]="resultsLink" target="_blank" rel="noopener noreferrer">
+        Open it &rarr;
+      </a>
+    </div>
+
+    <div class="fs-message__actions success__actions">
+      <a class="fs-btn fs-btn--secondary"
+         [routerLink]="[type === 'poll' ? '/poll' : '/survey']">
+        Back to {{ type === 'poll' ? 'polls' : 'surveys' }}
+      </a>
     </div>
   </div>
 </div>

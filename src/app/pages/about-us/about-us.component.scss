@@ -1,17 +1,67 @@
-.header-image {
-  background-image: url("https://avatars0.githubusercontent.com/u/18742947?s=460&u=e51dbaefd237df2aef45d1e4084ce759b5f777ad&v=4");
-  background-size: cover;
+@use '../../../styles/type' as t;
+
+:host { display: block; }
+
+.about {
+  padding-block: var(--s-6) var(--s-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
 }
 
-.shape-color-orangered{
-  background: linear-gradient(150deg, #11cdef 15%,#f5365c 94%) !important;
+.about__head { max-width: 46ch; }
+.about__title { @include t.t-display; margin: 0 0 var(--s-2); }
+.about__lead  { @include t.t-body; margin: 0; color: var(--c-text-2); }
+
+.about__grid {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
 }
 
+.person {
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+}
 
-.mat-snack-bar-container .error-snackbar {
-  background-color: red!important;
-  color:white!important;
-  .mat-button-wrapper{
-    color:black!important;
+.person__photo {
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--r-pill);
+  object-fit: cover;
+  background: var(--c-fill-strong);
+  margin-bottom: var(--s-3);
+}
+
+.person__name { @include t.t-title2; margin: 0 0 0.125rem; }
+.person__role {
+  @include t.t-footnote;
+  margin: 0 0 var(--s-3);
+  color: var(--c-text-3);
+  font-weight: 600;
+}
+.person__bio {
+  @include t.t-callout;
+  margin: 0 0 var(--s-4);
+  color: var(--c-text-2);
+}
+
+.person__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+
+  a {
+    @include t.t-footnote;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;      // touch target
+    font-weight: 600;
+    color: var(--c-accent);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; text-underline-offset: 2px; }
   }
 }

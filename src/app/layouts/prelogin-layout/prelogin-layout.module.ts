@@ -18,6 +18,7 @@ import {
   AmazonLoginProvider,
 } from "@abacritt/angularx-social-login";
 import { PrivacyComponent } from "src/app/pages/privacy/privacy.component";
+import { LogoutComponent } from 'src/app/pages/logout/logout.component';
 import { TermsComponent } from "src/app/pages/terms/terms.component";
 import { ViewSurveyComponent } from "src/app/pages/survey/view-survey/view-survey.component";
 import { AnswerComponent } from "src/app/pages/answer/answer.component";
@@ -41,6 +42,7 @@ import { StarRatingComponent } from "src/app/components/star-rating/star-rating.
     ThankyouComponent,
     PrivacyComponent,
     TermsComponent,
+    LogoutComponent,
   ],
   providers: [
     {

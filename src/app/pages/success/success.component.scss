@@ -1,0 +1,58 @@
+@use '../../../styles/type' as t;
+
+:host { display: block; }
+
+.success__card { text-align: left; }
+.success__card .fs-message__mark,
+.success__card .fs-message__title,
+.success__card .fs-message__body { text-align: center; }
+.success__card .fs-message__mark { margin-inline: auto; }
+.success__card .fs-message__title,
+.success__card .fs-message__body { margin-inline: auto; }
+
+.share {
+  margin-bottom: var(--s-5);
+
+  &:last-of-type { margin-bottom: var(--s-4); }
+}
+
+.share__label {
+  @include t.t-footnote;
+  display: block;
+  margin-bottom: var(--s-2);
+  font-weight: 600;
+  color: var(--c-text-2);
+}
+
+.share__row {
+  display: flex;
+  gap: var(--s-2);
+  align-items: stretch;
+}
+
+.share__input {
+  @include t.t-footnote;
+  font-family: var(--f-mono);
+  flex: 1 1 auto;
+  min-width: 0;
+  // The link is the point; let it be read and selected, not truncated oddly.
+  text-overflow: ellipsis;
+}
+
+.share__copy {
+  flex: 0 0 auto;
+  min-width: 5.5rem;
+}
+
+.share__open {
+  @include t.t-footnote;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;      // touch target
+  color: var(--c-text-3);
+  text-decoration: none;
+
+  &:hover { color: var(--c-accent); }
+}
+
+.success__actions { justify-content: center; }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { SocialAuthService } from "@abacritt/angularx-social-login";
 import { StorageService } from "src/app/services/storage/storage.service";
 
@@ -7,7 +7,7 @@ import { StorageService } from "src/app/services/storage/storage.service";
   templateUrl: "./logout.component.html",
   styleUrls: ["./logout.component.scss"],
 })
-export class LogoutComponent implements OnInit {
+export class LogoutComponent implements OnInit, OnDestroy {
   constructor(
     socialAuthService: SocialAuthService,
     storageService: StorageService
@@ -16,12 +16,8 @@ export class LogoutComponent implements OnInit {
     socialAuthService.signOut();
   }
 
-  ngOnInit() {
-    var body = document.getElementsByTagName("body")[0];
-    body.classList.add("bg-darker");
-  }
-  ngOnDestroy(): void {
-    var body = document.getElementsByTagName("body")[0];
-    body.classList.remove("bg-darker");
-  }
+  // bg-darker was an Argon body class; the page paints its own ground now.
+  ngOnInit(): void {}
+
+  ngOnDestroy(): void {}
 }

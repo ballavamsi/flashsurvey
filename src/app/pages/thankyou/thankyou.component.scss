@@ -1,0 +1,11 @@
+@use '../../../styles/type' as t;
+
+:host { display: block; }
+
+.thankyou__plug {
+  @include t.t-footnote;
+  margin: var(--s-5) 0 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-separator);
+  color: var(--c-text-3);
+}

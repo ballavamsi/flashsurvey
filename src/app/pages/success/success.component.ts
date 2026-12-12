@@ -50,28 +50,52 @@ export class SuccessComponent implements OnInit {
 
   onCopyClick(linkType:string){
     if(linkType === 'view'){
-      this.copyToClipboard(this.sharinglink);
+      this.copyToClipboard(this.sharinglink, 'view');
     }
     else {
-      this.copyToClipboard(this.resultsLink);
+      this.copyToClipboard(this.resultsLink, 'results');
     }
   }
 
-  copyToClipboard(data) {
-    let selBox = document.createElement('textarea');
-    selBox.style.position = 'fixed';
-    selBox.style.left = '0';
-    selBox.style.top = '0';
-    selBox.style.opacity = '0';
-    selBox.value = data;
-    document.body.appendChild(selBox);
-    selBox.focus();
-    selBox.select();
-    document.execCommand('copy');
-    document.body.removeChild(selBox);
-    this._snackBar.open('Copied to clipboard', 'Dismiss', {
-      duration: 3000,
-    });
+  /** Which link was last copied, so the button can confirm it. */
+  copied: '' | 'view' | 'results' = '';
+
+  /**
+   * document.execCommand('copy') is deprecated and was doing a hidden-textarea
+   * dance to work at all. The async Clipboard API is the supported route; the
+   * old approach stays as a fallback for browsers without it or where the page
+   * is not a secure context.
+   */
+  copyToClipboard(data: string, which: 'view' | 'results' = 'view') {
+    const confirm = () => {
+      this.copied = which;
+      // Feedback on the control itself, not only in a snackbar that may be
+      // missed; it reverts so the button never lies about current state.
+      setTimeout(() => (this.copied = ''), 2000);
+      this._snackBar.open('Link copied', 'Dismiss', { duration: 2000 });
+    };
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(data).then(confirm, () => this.legacyCopy(data, confirm));
+      return;
+    }
+    this.legacyCopy(data, confirm);
+  }
+
+  private legacyCopy(data: string, done: () => void) {
+    const box = document.createElement('textarea');
+    box.style.position = 'fixed';
+    box.style.opacity = '0';
+    box.value = data;
+    document.body.appendChild(box);
+    box.focus();
+    box.select();
+    try {
+      document.execCommand('copy');
+      done();
+    } finally {
+      document.body.removeChild(box);
+    }
   }
 
 }
