@@ -33,20 +33,50 @@ export class NavbarComponent implements OnInit {
     this.profileUrl = userDetails.profileUrl;
     this.listTitles = ROUTES.filter(listTitle => listTitle);
   }
-  getTitle(){
-    var titlee = this.location.prepareExternalUrl(this.location.path());
-    if(titlee.charAt(0) === '#'){
-        titlee = titlee.slice( 1 );
+  /**
+   * Title for the current route.
+   *
+   * This only matched exact paths in ROUTES, so anything deeper -- /poll/new,
+   * /survey/results/:id, /user-profile -- fell through to the catch-all and
+   * every one of them claimed to be "Dashboard". Deeper routes now get their
+   * own name, and an unknown route falls back to the section it sits under
+   * rather than to Dashboard.
+   */
+  getTitle(): string {
+    let path = this.location.prepareExternalUrl(this.location.path());
+    if (path.charAt(0) === '#') {
+      path = path.slice(1);
     }
 
-    for(var item = 0; item < this.listTitles.length; item++){
-      if(this.listTitles[item].path.endsWith("*") && titlee.startsWith(this.listTitles[item].path.replace("*",""))){
-          return this.listTitles[item].title;
-      }
-      if(this.listTitles[item].path === titlee){
-          return this.listTitles[item].title;
+    const exact: { [key: string]: string } = {
+      '/dashboard': 'Dashboard',
+      '/poll': 'Polls',
+      '/poll/new': 'New poll',
+      '/survey': 'Surveys',
+      '/survey/new': 'New survey',
+      '/user-profile': 'Profile',
+    };
+    if (exact[path]) {
+      return exact[path];
+    }
+
+    const prefix: Array<[string, string]> = [
+      ['/poll/results/', 'Poll results'],
+      ['/poll/view/', 'Vote'],
+      ['/survey/results/', 'Survey feedback'],
+      ['/survey/feedback/', 'Response'],
+      ['/survey/view/', 'Survey'],
+      ['/success/', 'Published'],
+    ];
+    for (const [start, title] of prefix) {
+      if (path.startsWith(start)) {
+        return title;
       }
     }
+
+    // Unknown but under a known section: name the section.
+    if (path.startsWith('/survey')) return 'Surveys';
+    if (path.startsWith('/poll')) return 'Polls';
     return 'Dashboard';
   }
 

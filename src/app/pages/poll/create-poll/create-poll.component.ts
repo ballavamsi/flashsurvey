@@ -16,15 +16,11 @@ import { StatusEnum } from 'src/app/variables/status-enum.enum';
 })
 export class CreatePollComponent implements OnInit {
 
-  enddate30days = moment().add(30, 'days').toDate();
+  enddate30days = moment().add(30, 'days').format('YYYY-MM-DD');
+  // Bounds for the native date input.
+  todayIso = moment().format('YYYY-MM-DD');
+  maxIso = moment().add(3, 'months').format('YYYY-MM-DD');
   newoptionvalue = '';
-  maxDate = moment().add(3, 'months').format('L');
-  current = new Date();
-  minDate = {
-    year: this.current.getFullYear(),
-    month: this.current.getMonth() + 1,
-    day: this.current.getDate()
-  };
   fg: UntypedFormGroup;
   formSubmitted = false;
   newPollViewModel: PollViewModel;
@@ -75,6 +71,15 @@ export class CreatePollComponent implements OnInit {
   get optionsArray(): UntypedFormArray {
     return this.fg.get('options') as UntypedFormArray;
   }
+
+  /**
+   * Whether publishing can succeed. The two-option rule used to be checked
+   * only inside onSubmit, so you found out by being told off after clicking;
+   * the button now reflects it.
+   */
+  get canSubmit(): boolean {
+    return this.fg.valid && this.optionsArray.length >= 2;
+  }
   ////
 
   // Add New Option
@@ -110,7 +115,7 @@ export class CreatePollComponent implements OnInit {
       data.options = this.getOptions;
       data.type = this.getOptionType;
       data.duplicate = this.getDuplicateCheck;
-      data.endDate = moment(this.getEndDate).toDate();
+      data.endDate = moment(this.getEndDate, 'YYYY-MM-DD').toDate();
       data.status = StatusEnum.Published;
       this.pollService.addPoll(data).subscribe(
         result => {

@@ -1,0 +1,164 @@
+@use '../../../../styles/type' as t;
+
+:host { display: block; }
+
+.newpoll {
+  padding-block: var(--s-5) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  max-width: 44rem;
+}
+
+.newpoll__back { margin-bottom: calc(var(--s-3) * -1); }
+.newpoll__title { @include t.t-title1; margin: 0 0 var(--s-1); }
+.newpoll__sub   { @include t.t-callout; margin: 0; color: var(--c-text-2); }
+
+.newpoll__form { display: flex; flex-direction: column; gap: var(--s-4); }
+
+.panel {
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+.panel__title { @include t.t-title3; margin: 0; }
+.panel__note {
+  @include t.t-footnote;
+  margin: 0;
+  color: var(--c-text-3);
+  &.is-warning { color: var(--c-warning); font-weight: 600; }
+}
+
+.hint {
+  @include t.t-footnote;
+  margin: 0;
+  color: var(--c-text-3);
+}
+.hint--error { color: var(--c-danger); font-weight: 550; }
+
+// ---- answers --------------------------------------------------------------
+.opts { display: flex; flex-direction: column; gap: var(--s-2); }
+
+.opt {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 2.75rem;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.opt__n {
+  @include t.t-footnote;
+  @include t.figures;
+  color: var(--c-text-3);
+  text-align: right;
+}
+
+.opt__remove {
+  width: 2.75rem;
+  height: 2.75rem;          // WCAG 2.5.8 and Apple touch target
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--c-text-3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition:
+    color var(--mo-response-fast) var(--mo-ease),
+    background-color var(--mo-response-fast) var(--mo-ease),
+    transform var(--mo-response-fast) var(--mo-ease);
+
+  &:hover { color: var(--c-danger); background: var(--c-danger-wash); }
+  &:active { transform: scale(0.94); }
+}
+
+.opts__add { align-self: flex-start; }
+
+// ---- settings -------------------------------------------------------------
+.setting {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+// A two-way choice reads better as a segmented control than as loose radios.
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  background: var(--c-fill);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-pill);
+  align-self: flex-start;
+}
+
+.seg__opt {
+  position: relative;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 var(--s-4);
+    border-radius: var(--r-pill);
+    @include t.t-callout;
+    font-weight: 550;
+    color: var(--c-text-2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--mo-response-fast) var(--mo-ease),
+      color var(--mo-response-fast) var(--mo-ease);
+  }
+
+  &:hover span { color: var(--c-text); }
+
+  input:checked + span {
+    background: var(--c-bg-elevated);
+    color: var(--c-text);
+    font-weight: 650;
+    box-shadow: var(--e-1);
+  }
+
+  // The input is visually hidden, so focus has to show on the label.
+  input:focus-visible + span {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+}
+
+.setting__date { max-width: 14rem; }
+
+// ---- actions --------------------------------------------------------------
+.newpoll__actions {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
