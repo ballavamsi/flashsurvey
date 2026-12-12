@@ -1,0 +1,55 @@
+:host { display: block; }
+
+.foot {
+  border-top: 1px solid var(--c-separator);
+  background: var(--c-bg);
+  padding: var(--s-4);
+}
+
+.foot__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.foot__copy {
+  margin: 0;
+  color: var(--c-text-2);
+
+  a {
+    // WCAG 2.5.8 wants 24x24 minimum; 44 also meets Apple's touch guidance.
+    // Negative margin keeps the visual rhythm while the hit area grows.
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--s-1);
+    margin-block: calc(var(--s-2) * -1);
+    color: var(--c-text-2);
+    text-decoration: none;
+    &:hover { color: var(--c-accent); }
+  }
+}
+
+.foot__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+
+  a {
+    // WCAG 2.5.8 wants 24x24 minimum; 44 also meets Apple's touch guidance.
+    // Negative margin keeps the visual rhythm while the hit area grows.
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--s-1);
+    margin-block: calc(var(--s-2) * -1);
+    color: var(--c-text-2);
+    text-decoration: none;
+    &:hover { color: var(--c-accent); }
+  }
+}

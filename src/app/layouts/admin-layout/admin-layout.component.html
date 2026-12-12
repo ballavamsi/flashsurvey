@@ -1,12 +1,20 @@
-<!-- Sidenav -->
-<app-sidebar></app-sidebar>
-<div class="main-content">
-  <!-- Top navbar -->
-  <app-navbar></app-navbar>
-  <!-- Pages -->
-  <router-outlet></router-outlet>
-  <div class="container-fluid fixedFooter">
+<!--
+  Rebuilt on the design system. The app frame is a fixed nav rail beside a
+  scrolling content column, rather than Argon's absolutely-positioned sidenav
+  with a position:fixed footer overlapping the page.
+-->
+<div class="app">
+  <app-sidebar></app-sidebar>
+
+  <div class="app__content">
+    <app-navbar></app-navbar>
+
+    <main class="app__main">
+      <router-outlet></router-outlet>
+    </main>
+
     <app-footer></app-footer>
   </div>
 </div>
+
 <app-progress-spinner></app-progress-spinner>

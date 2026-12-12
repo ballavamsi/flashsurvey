@@ -31,6 +31,7 @@
 .shell__brand {
   display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;   // touch target
   text-decoration: none;
   border-radius: var(--r-xs);
 }
@@ -123,6 +124,13 @@
   color: var(--c-text-2);
 
   a {
+    // WCAG 2.5.8 wants 24x24 minimum; 44 also meets Apple's touch guidance.
+    // Negative margin keeps the visual rhythm while the hit area grows.
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--s-1);
+    margin-block: calc(var(--s-2) * -1);
     color: var(--c-text-2);
     text-decoration: none;
     &:hover { color: var(--c-accent); }
@@ -135,6 +143,13 @@
   gap: var(--s-4);
 
   a {
+    // WCAG 2.5.8 wants 24x24 minimum; 44 also meets Apple's touch guidance.
+    // Negative margin keeps the visual rhythm while the hit area grows.
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--s-1);
+    margin-block: calc(var(--s-2) * -1);
     color: var(--c-text-2);
     text-decoration: none;
     &:hover { color: var(--c-accent); }

@@ -1,366 +1,65 @@
-<div class="header bg-gradient-primary py-7 py-lg-8">
-  <div class="container">
-    <div class="header-body text-center mb-7">
-      <div class="row justify-content-center">
-        <div class="col-lg-5 col-md-6">
-          <h1 class="text-white">Your awesome achievements!</h1>
-        </div>
-      </div>
+<!--
+  Rebuilt on the design system. The previous page rendered four real tiles
+  alongside Argon's demo widgets -- "Sales value", "Total orders", "Page
+  visits", "Social traffic" -- none of which relate to polls or surveys. Only
+  the four metrics the API actually returns remain.
+-->
+<div class="dash fs-container">
+  <header class="dash__head">
+    <div>
+      <h2 class="dash__title">Your activity</h2>
+      <p class="dash__sub">Everything you have asked, and everything people answered.</p>
     </div>
-  </div>
-  <div class="separator separator-bottom separator-skew zindex-100">
-    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
-      <polygon class="fill-secondary" points="2560 0 2560 100 0 100"></polygon>
-    </svg>
-  </div>
-</div>
-<div class="header container mt--8 pb-5 w-100">
-  <!-- Table -->
-  <div class="container-fluid">
-    <div class="header-body">
-      <!-- Card stats -->
-      <div class="row">
-        <div class="col-xl-3 col-lg-6">
-          <a href="/poll">
-            <div class="card card-stats mb-4 mb-xl-0 shadow-lg">
-              <div class="card-body">
-                <div class="row">
-                  <div class="col">
-                    <h5 class="card-title text-uppercase text-muted mb-0">Poll's</h5>
-                    <span class="h2 font-weight-bold mb-0">{{ metricTile?.polls }}</span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
-                      <i class="ni ni-chart-bar-32 text-blue"></i>
-                    </div>
-                  </div>
-                </div>
-                <p class="mt-3 mb-0 text-muted text-sm">
-                  <span class="text-warning mr-2"></span>
-                  <span class="text-nowrap"></span>
-                </p>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="col-xl-3 col-lg-6">
-          <a href="/poll">
-            <div class="card card-stats mb-4 mb-xl-0 shadow-lg">
-              <div class="card-body">
-                <div class="row">
-                  <div class="col">
-                    <h5 class="card-title text-uppercase text-muted mb-0">Votes Received</h5>
-                    <span class="h2 font-weight-bold mb-0">{{ metricTile?.pollVotes }}</span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="icon icon-shape bg-danger text-white rounded-circle shadow">
-                      <i class="ni ni-tablet-button"></i>
-                    </div>
-                  </div>
-                </div>
-                <p class="mt-3 mb-0 text-muted text-sm">
-                  <span class="text-success mr-2"></span>
-                  <span class="text-nowrap"></span>
-                </p>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="col-xl-3 col-lg-6">
-          <a href="/survey">
-            <div class="card card-stats mb-4 mb-xl-0 shadow-lg">
-              <div class="card-body">
-                <div class="row">
-                  <div class="col">
-                    <h5 class="card-title text-uppercase text-muted mb-0">Survey's</h5>
-                    <span class="h2 font-weight-bold mb-0">{{ metricTile?.surveys }}</span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="icon icon-shape bg-info text-white rounded-circle shadow">
-                      <i class="ni ni-hat-3 text-white"></i>
-                    </div>
-                  </div>
-                </div>
-                <p class="mt-3 mb-0 text-muted text-sm">
-                  <span class="text-success mr-2"></span>
-                  <span class="text-nowrap"></span>
-                </p>
-              </div>
-            </div>
-          </a>
-        </div>
+    <a class="fs-btn" [routerLink]="['/poll/new']">New poll</a>
+  </header>
 
-        <div class="col-xl-3 col-lg-6">
-          <a href="/survey">
-            <div class="card card-stats mb-4 mb-xl-0 shadow-lg">
-              <div class="card-body">
-                <div class="row">
-                  <div class="col">
-                    <h5 class="card-title text-uppercase text-muted mb-0">Feedback's received</h5>
-                    <span class="h2 font-weight-bold mb-0">{{ metricTile?.surveyFeedbacks }}</span>
-                  </div>
-                  <div class="col-auto">
-                    <div class="icon icon-shape bg-info text-white rounded-circle shadow">
-                      <i class="ni ni-chart-pie-35"></i>
-                    </div>
-                  </div>
-                </div>
-                <p class="mt-3 mb-0 text-muted text-sm">
-                  <span class="text-danger mr-2"></span>
-                  <span class="text-nowrap"></span>
-                </p>
-              </div>
-            </div>
-          </a>
-        </div>
+  <!-- Figures first, detail after. Tabular numerals so they stay aligned. -->
+  <section class="dash__stats" aria-label="Totals">
+    <a class="stat" [routerLink]="['/poll']">
+      <span class="stat__label">Polls</span>
+      <span class="stat__value figures">{{ loaded ? (metricTile?.polls ?? 0) : '—' }}</span>
+      <span class="stat__hint">Questions you have asked</span>
+    </a>
 
-      </div>
+    <a class="stat" [routerLink]="['/poll']">
+      <span class="stat__label">Votes received</span>
+      <span class="stat__value figures">{{ loaded ? (metricTile?.pollVotes ?? 0) : '—' }}</span>
+      <span class="stat__hint">Across all your polls</span>
+    </a>
+
+    <a class="stat" [routerLink]="['/survey']">
+      <span class="stat__label">Surveys</span>
+      <span class="stat__value figures">{{ loaded ? (metricTile?.surveys ?? 0) : '—' }}</span>
+      <span class="stat__hint">Multi-question forms</span>
+    </a>
+
+    <a class="stat" [routerLink]="['/survey']">
+      <span class="stat__label">Feedback</span>
+      <span class="stat__value figures">{{ loaded ? (metricTile?.surveyFeedbacks ?? 0) : '—' }}</span>
+      <span class="stat__hint">Completed responses</span>
+    </a>
+  </section>
+
+  <!-- An empty state that says what to do, rather than four zeroes. -->
+  <section class="dash__empty" *ngIf="loaded && isEmpty">
+    <h3 class="dash__empty-title">Nothing counted yet</h3>
+    <p class="dash__empty-body">
+      Create a poll, share the link, and the results appear here as people answer.
+    </p>
+    <div class="dash__empty-actions">
+      <a class="fs-btn" [routerLink]="['/poll/new']">Create a poll</a>
+      <a class="fs-btn fs-btn--secondary" [routerLink]="['/survey/new']">Create a survey</a>
     </div>
-  </div>
-</div>
-<div class="container-fluid mt--7  d-none">
-  <div class="row">
-    <div class="col-xl-8 mb-5 mb-xl-0">
-      <div class="card bg-gradient-default shadow">
-        <div class="card-header bg-transparent">
-          <div class="row align-items-center">
-            <div class="col">
-              <h6 class="text-uppercase text-light ls-1 mb-1">Overview</h6>
-              <h2 class="text-white mb-0">Sales value</h2>
-            </div>
-            <div class="col">
-              <ul class="nav nav-pills justify-content-end">
-                <li class="nav-item mr-2 mr-md-0" data-toggle="chart" data-target="#chart-sales"
-                  (click)="data=datasets[0];updateOptions()">
-                  <a href="javascript:void(0)" class="nav-link py-2 px-3" [ngClass]="{'active':clicked===true}"
-                    data-toggle="tab" (click)="clicked=true;clicked1=false">
-                    <span class="d-none d-md-block">Month</span>
-                    <span class="d-md-none">M</span>
-                  </a>
-                </li>
-                <li class="nav-item" data-toggle="chart" data-target="#chart-sales"
-                  (click)="data=datasets[1];updateOptions()">
-                  <a href="javascript:void(0)" class="nav-link py-2 px-3" [ngClass]="{'active':clicked1===true}"
-                    data-toggle="tab" (click)="clicked=false;clicked1=true">
-                    <span class="d-none d-md-block">Week</span>
-                    <span class="d-md-none">W</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="chart">
-            <canvas id="chart-sales" class="chart-canvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="col-xl-4">
-      <div class="card shadow">
-        <div class="card-header bg-transparent">
-          <div class="row align-items-center">
-            <div class="col">
-              <h6 class="text-uppercase text-muted ls-1 mb-1">Performance</h6>
-              <h2 class="mb-0">Total orders</h2>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <!-- Chart -->
-          <div class="chart">
-            <canvas id="chart-orders" class="chart-canvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="row mt-5 d-none">
-    <div class="col-xl-6 mb-5 mb-xl-0">
-      <div class="card shadow">
-        <div class="card-header border-0">
-          <div class="row align-items-center">
-            <div class="col">
-              <h3 class="mb-0">Page visits</h3>
-            </div>
-            <div class="col text-right">
-              <a href="#!" class="btn btn-sm btn-primary">See all</a>
-            </div>
-          </div>
-        </div>
-        <div class="table-responsive">
-          <!-- Projects table -->
-          <table class="table align-items-center table-flush">
-            <thead class="thead-light">
-              <tr>
-                <th scope="col">Poll/Survey</th>
-                <th scope="col">ID</th>
-                <th scope="col">Visitors</th>
-                <th scope="col">Unique users</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  Poll
-                </td>
-                <td>
-                  Poll 1
-                </td>
-                <td>
-                  4,569
-                </td>
-                <td>
-                  340
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <nav aria-label="Page navigation example">
-            <ul class="pagination justify-content-center">
-              <li class="page-item disabled">
-                <a class="page-link" href="#" tabindex="-1">
-                  <i class="fa fa-angle-left"></i>
-                  <span class="sr-only">Previous</span>
-                </a>
-              </li>
-              <li class="page-item"><a class="page-link" href="#">1</a></li>
-              <li class="page-item active"><a class="page-link" href="#">2</a></li>
-              <li class="page-item"><a class="page-link" href="#">3</a></li>
-              <li class="page-item">
-                <a class="page-link" href="#">
-                  <i class="fa fa-angle-right"></i>
-                  <span class="sr-only">Next</span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-    </div>
-    <div class="col-xl-12 d-none">
-      <div class="card shadow">
-        <div class="card-header border-0">
-          <div class="row align-items-center">
-            <div class="col">
-              <h3 class="mb-0">Social traffic</h3>
-            </div>
-            <div class="col text-right">
-              <a href="" class="btn btn-sm btn-primary">See all</a>
-            </div>
-          </div>
-        </div>
-        <div class="table-responsive">
-          <!-- Projects table -->
-          <table class="table align-items-center table-flush">
-            <thead class="thead-light">
-              <tr>
-                <th scope="col">Referral</th>
-                <th scope="col">Visitors</th>
-                <th scope="col"></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">
-                  Facebook
-                </th>
-                <td>
-                  1,480
-                </td>
-                <td>
-                  <div class="d-flex align-items-center">
-                    <span class="mr-2">60%</span>
-                    <div>
-                      <div class="progress">
-                        <div class="progress-bar bg-gradient-danger" role="progressbar" aria-valuenow="60"
-                          aria-valuemin="0" aria-valuemax="100" style="width: 60%;"></div>
-                      </div>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  Facebook
-                </th>
-                <td>
-                  5,480
-                </td>
-                <td>
-                  <div class="d-flex align-items-center">
-                    <span class="mr-2">70%</span>
-                    <div>
-                      <div class="progress">
-                        <div class="progress-bar bg-gradient-success" role="progressbar" aria-valuenow="70"
-                          aria-valuemin="0" aria-valuemax="100" style="width: 70%;"></div>
-                      </div>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  Google
-                </th>
-                <td>
-                  4,807
-                </td>
-                <td>
-                  <div class="d-flex align-items-center">
-                    <span class="mr-2">80%</span>
-                    <div>
-                      <div class="progress">
-                        <div class="progress-bar bg-gradient-primary" role="progressbar" aria-valuenow="80"
-                          aria-valuemin="0" aria-valuemax="100" style="width: 80%;"></div>
-                      </div>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  Instagram
-                </th>
-                <td>
-                  3,678
-                </td>
-                <td>
-                  <div class="d-flex align-items-center">
-                    <span class="mr-2">75%</span>
-                    <div>
-                      <div class="progress">
-                        <div class="progress-bar bg-gradient-info" role="progressbar" aria-valuenow="75"
-                          aria-valuemin="0" aria-valuemax="100" style="width: 75%;"></div>
-                      </div>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  twitter
-                </th>
-                <td>
-                  2,645
-                </td>
-                <td>
-                  <div class="d-flex align-items-center">
-                    <span class="mr-2">30%</span>
-                    <div>
-                      <div class="progress">
-                        <div class="progress-bar bg-gradient-warning" role="progressbar" aria-valuenow="30"
-                          aria-valuemin="0" aria-valuemax="100" style="width: 30%;"></div>
-                      </div>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
+  </section>
+
+  <section class="dash__next" *ngIf="loaded && !isEmpty">
+    <a class="next" [routerLink]="['/poll']">
+      <span class="next__title">Polls</span>
+      <span class="next__body">One question, many answers. See which are still open.</span>
+    </a>
+    <a class="next" [routerLink]="['/survey']">
+      <span class="next__title">Surveys</span>
+      <span class="next__body">Longer forms, and the feedback people left on them.</span>
+    </a>
+  </section>
 </div>

@@ -1,8 +1,122 @@
-.card-stats:hover{
-    box-shadow: 0 0 3rem skyblue !important;
+@use '../../../styles/type' as t;
+
+:host { display: block; }
+
+.dash {
+  padding-block: var(--s-6) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
 }
 
-.card-body{
-    width: 220px;
-    height: 150px;
+.dash__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
 }
+
+.dash__title { @include t.t-title1; margin: 0 0 var(--s-1); }
+.dash__sub   { @include t.t-callout; margin: 0; color: var(--c-text-2); }
+
+// ---- stats ----------------------------------------------------------------
+.dash__stats {
+  display: grid;
+  gap: var(--s-3);
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  text-decoration: none;
+  color: inherit;
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+  box-shadow: var(--e-1);
+  transition:
+    transform var(--mo-response-fast) var(--mo-ease),
+    box-shadow var(--mo-response-fast) var(--mo-ease),
+    border-color var(--mo-response-fast) var(--mo-ease);
+
+  &:hover {
+    border-color: var(--c-border);
+    box-shadow: var(--e-2);
+  }
+  // Responds on press, not on release.
+  &:active { transform: scale(0.99); }
+}
+
+.stat__label {
+  @include t.t-caption;
+  color: var(--c-text-3);
+}
+
+.stat__value {
+  @include t.t-display;
+  font-size: clamp(1.875rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.stat__hint {
+  @include t.t-footnote;
+  color: var(--c-text-3);
+}
+
+// ---- empty state ----------------------------------------------------------
+.dash__empty {
+  padding: var(--s-7) var(--s-5);
+  text-align: center;
+  background: var(--c-fill);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--r-xl);
+}
+
+.dash__empty-title { @include t.t-title2; margin: 0 0 var(--s-2); }
+
+.dash__empty-body {
+  @include t.t-body;
+  margin: 0 auto var(--s-5);
+  max-width: 44ch;
+  color: var(--c-text-2);
+}
+
+.dash__empty-actions {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+// ---- next steps -----------------------------------------------------------
+.dash__next {
+  display: grid;
+  gap: var(--s-3);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4) var(--s-5);
+  text-decoration: none;
+  color: inherit;
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+  transition:
+    transform var(--mo-response-fast) var(--mo-ease),
+    border-color var(--mo-response-fast) var(--mo-ease);
+
+  &:hover { border-color: var(--c-border); }
+  &:active { transform: scale(0.99); }
+}
+
+.next__title { @include t.t-title3; }
+.next__body  { @include t.t-footnote; color: var(--c-text-2); }

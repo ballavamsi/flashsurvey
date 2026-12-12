@@ -1,0 +1,33 @@
+// The app frame. Sizing of the routed page lives in the global stylesheet,
+// because Angular gives the router-inserted host only an _nghost attribute and
+// never this component's _ngcontent -- a scoped rule here cannot reach it.
+:host {
+  display: block;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--c-bg);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  @media (min-width: 60rem) {
+    grid-template-columns: 15rem 1fr;
+  }
+}
+
+.app__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;   // let wide tables scroll inside, not stretch the grid
+}
+
+.app__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}

@@ -87,7 +87,8 @@ hr { border-color: var(--c-separator); }
 // Must be global. Angular stamps the routed component's host with _nghost only,
 // never the parent layout's _ngcontent, so a layout-scoped selector cannot
 // reach it -- the rule silently does nothing.
-.shell__main {
+.shell__main,
+.app__main {
   // router-outlet is an anchor, not content; Angular inserts the component as
   // its sibling. Left visible it becomes a flex child with real height.
   > router-outlet { display: none; }
