@@ -3,11 +3,6 @@ import { Router } from '@angular/router';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {
-  UntypedFormGroup,
-  UntypedFormControl,
-  Validators,
-} from '@angular/forms';
-import {
   SocialAuthService,
   GoogleLoginProvider,
   FacebookLoginProvider,
@@ -26,7 +21,14 @@ export class LoginComponent implements OnInit, OnDestroy {
   //
   public errorMessage = '';
   public platform = '';
-  public fg: UntypedFormGroup;
+
+  /** Illustration for the sign-in page. Not live data. */
+  public readonly demo = [
+    { name: 'Lisbon', pct: 41 },
+    { name: 'Edinburgh', pct: 28 },
+    { name: 'Krakow', pct: 19 },
+    { name: 'Stay remote', pct: 12 },
+  ];
 
   constructor(
     private snackBar: MatSnackBar,
@@ -36,17 +38,6 @@ export class LoginComponent implements OnInit, OnDestroy {
     private _userService: UserService,
     private _overlayService: OverlayService
   ) {
-    this.fg = new UntypedFormGroup({
-      email: new UntypedFormControl('', [
-        Validators.required,
-        Validators.maxLength(255),
-      ]),
-      password: new UntypedFormControl('', [
-        Validators.required,
-        Validators.minLength(8),
-      ]),
-    });
-
     this._overlayService.show();
     this._socialAuthService.initState.subscribe(
       () => {},
@@ -123,24 +114,9 @@ export class LoginComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnInit() {
-    var body = document.getElementsByTagName('body')[0];
-    body.classList.add('bg-default');
-  }
-  ngOnDestroy(): void {
-    var body = document.getElementsByTagName('body')[0];
-    body.classList.remove('bg-default');
-  }
+  ngOnInit(): void {}
 
-  changedData() {
-    this.errorMessage = '';
-  }
-
-  fsGoogleAutoLogin(e: any) {
-    console.log('fsGoogleAutoLogin', e);
-    // this._overlayService.show();
-    // this._socialAuthService.signIn(GoogleLoginProvider.PROVIDER_ID);
-  }
+  ngOnDestroy(): void {}
 
   googleSignIn() {
     this.platform = 'google';
@@ -154,13 +130,4 @@ export class LoginComponent implements OnInit, OnDestroy {
     this._socialAuthService.signIn(FacebookLoginProvider.PROVIDER_ID);
   }
 
-  onSubmit() {
-    // This used to navigate straight to /dashboard for any address ending in
-    // '.com', with no API call and no credential check of any kind. There is no
-    // password login on the API side -- accounts are created through a social
-    // provider and have an empty Password column -- so the form could only ever
-    // have been a way in without signing in.
-    this.errorMessage =
-      'Email and password sign-in is not available. Please use Google or Facebook.';
-  }
 }

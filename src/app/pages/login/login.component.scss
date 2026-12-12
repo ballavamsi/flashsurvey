@@ -1,3 +1,192 @@
-body{
-  background-color:white!important;
+@use '../../../styles/type' as t;
+
+// The old rule here was `body { background-color: white !important }`, which
+// also defeated dark mode. The page paints its own grounds from tokens now.
+
+.login {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--c-bg);
+
+  // One column until there is genuinely room for two.
+  @media (min-width: 60rem) {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+// ---- left: the pitch ------------------------------------------------------
+.login__pitch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-5);
+  padding: var(--s-7) var(--s-5);
+  overflow: hidden;
+
+  // Depth without a gradient hero: two soft, off-centre washes, kept very low
+  // contrast so the type stays the loudest thing on the panel.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(42rem 22rem at 86% -12%, var(--c-accent-wash), transparent 62%),
+      radial-gradient(32rem 18rem at -6% 108%, var(--c-success-wash), transparent 66%);
+    pointer-events: none;
+  }
+
+  > * { position: relative; }
+
+  @media (min-width: 60rem) {
+    padding: var(--s-8) var(--s-7);
+  }
+}
+
+.login__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.login__mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--r-xs);
+  background: var(--c-accent);
+  color: var(--c-text-on-accent);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.login__wordmark {
+  @include t.t-title3;
+  letter-spacing: -0.02em;
+}
+
+.login__headline {
+  @include t.t-display;
+  margin: 0;
+  max-width: 18ch;
+}
+
+.login__sub {
+  @include t.t-body;
+  margin: 0;
+  max-width: 38ch;
+}
+
+// ---- the tally illustration ----------------------------------------------
+.login__demo {
+  margin-top: var(--s-2);
+  padding: var(--s-4);
+  max-width: 24rem;
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+  box-shadow: var(--e-2);
+}
+
+.login__demo-q {
+  @include t.t-title3;
+  margin: 0 0 var(--s-3);
+}
+
+.login__demo-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 2.5rem;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+
+.login__demo-name {
+  @include t.t-footnote;
+  color: var(--c-text-2);
+  font-weight: 550;
+}
+
+.login__demo-pct {
+  @include t.t-footnote;
+  @include t.figures;
+  font-weight: 650;
+  text-align: right;
+}
+
+.login__demo-foot {
+  margin: var(--s-3) 0 0;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-separator);
+}
+
+// ---- right: the sign-in panel --------------------------------------------
+.login__panel {
+  display: grid;
+  place-items: center;
+  padding: var(--s-6) var(--s-5);
+  background: var(--c-bg-sunken);
+
+  @media (min-width: 60rem) {
+    border-left: 1px solid var(--c-separator);
+    padding: var(--s-8) var(--s-6);
+  }
+}
+
+.login__card {
+  width: 100%;
+  max-width: 24rem;
+  padding: var(--s-6) var(--s-5);
+  background: var(--m-sheet-bg);
+  backdrop-filter: var(--m-sheet-blur);
+  -webkit-backdrop-filter: var(--m-sheet-blur);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-3);
+  text-align: center;
+}
+
+.login__card-title {
+  @include t.t-title1;
+  margin: 0 0 var(--s-2);
+}
+
+.login__card-sub {
+  margin: 0 0 var(--s-5);
+}
+
+.login__providers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+
+  // The Google button is a third-party web component; give it room rather
+  // than trying to restyle its internals.
+  ::ng-deep asl-google-signin-button { display: block; }
+}
+
+.login__error {
+  @include t.t-callout;
+  margin: var(--s-4) 0 0;
+  padding: var(--s-3);
+  text-align: left;
+  color: var(--c-danger);
+  background: var(--c-danger-wash);
+  border: 1px solid currentColor;
+  border-radius: var(--r-sm);
+  animation: fs-rise var(--mo-response) var(--mo-ease) both;
+}
+
+.login__legal {
+  margin: var(--s-5) 0 0;
+
+  a {
+    color: var(--c-text-2);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  a:hover { color: var(--c-accent); }
 }

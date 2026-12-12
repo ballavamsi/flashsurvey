@@ -1,145 +1,63 @@
-<div class="header bg-gradient-dark py-7 py-lg-8">
-  <div class="container">
-    <div class="header-body text-center mb-7">
-      <div class="row justify-content-center">
-        <div class="col-lg-5 col-md-6">
-          <h1 class="text-white">Welcome!</h1>
-          <p class="text-lead text-light">
-            To use these awesome features just click below.
-          </p>
-        </div>
-      </div>
+<!--
+  Rebuilt on the design system. No Bootstrap, no Argon classes, no skewed SVG
+  separator. The hidden credentials form is gone: it was d-none in the markup
+  and its submit handler granted /dashboard to any address ending in '.com'.
+-->
+<div class="login">
+  <!-- Left: what the product is for, grounded in the real thing the app does. -->
+  <section class="login__pitch">
+    <div class="login__brand">
+      <span class="login__mark" aria-hidden="true">f</span>
+      <span class="login__wordmark">flashsurvey</span>
     </div>
-  </div>
-  <div class="separator separator-bottom separator-skew zindex-100">
-    <svg
-      x="0"
-      y="0"
-      viewBox="0 0 2560 100"
-      preserveAspectRatio="none"
-      version="1.1"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
-    </svg>
-  </div>
-</div>
-<!-- Page content -->
-<div class="container mt--8 pb-5">
-  <div class="row justify-content-center">
-    <div class="col-lg-5 col-md-7">
-      <div class="card bg-secondary shadow border-0">
-        <div class="card-header bg-transparent pb-5">
-          <div class="text-muted text-center mt-2 mb-3">
-            <small>Quick sign-in with</small>
-          </div>
-          <div class="btn-wrapper text-center">
-            <!-- <a
-              href="javascript:void(0)"
-              class="btn btn-neutral btn-icon"
-              (click)="googleSignIn()"
-            >
-              <span class="btn-inner--icon"
-                ><img src="../assets/img/icons/common/google.svg"
-              /></span>
-              <span class="btn-inner--text">Google</span>
-            </a> -->
-            <asl-google-signin-button
-              size="large"
-              text="Login with Google"
-              width="400"
-              theme="filled_black"
-              logo_alignment="left"
-            ></asl-google-signin-button>
-          </div>
-        </div>
-        <div class="card-body px-lg-5 py-lg-5 d-none">
-          <div class="text-center text-muted mb-4">
-            <small>Or sign in with credentials</small>
-          </div>
-          <form [formGroup]="fg" (ngSubmit)="onSubmit()">
-            <div class="form-group mb-3">
-              <div class="input-group input-group-alternative">
-                <div class="input-group-prepend">
-                  <span class="input-group-text"
-                    ><i class="ni ni-email-83"></i
-                  ></span>
-                </div>
-                <input
-                  class="form-control"
-                  change="changedData()"
-                  formControlName="email"
-                  placeholder="Email"
-                  type="email"
-                />
-              </div>
-            </div>
-            <div class="form-group">
-              <div class="input-group input-group-alternative">
-                <div class="input-group-prepend">
-                  <span class="input-group-text"
-                    ><i class="ni ni-lock-circle-open"></i
-                  ></span>
-                </div>
-                <input
-                  class="form-control"
-                  (change)="changedData()"
-                  formControlName="password"
-                  placeholder="Password"
-                  type="password"
-                />
-              </div>
-            </div>
-            <div
-              class="custom-control custom-control-alternative custom-checkbox"
-            >
-              <input
-                class="custom-control-input"
-                id=" customCheckLogin"
-                type="checkbox"
-              />
-              <label class="custom-control-label" for=" customCheckLogin">
-                <span class="text-muted">Remember me</span>
-              </label>
-            </div>
-            <div class="text-center">
-              <button type="submit" class="btn btn-primary my-4">
-                Sign in
-              </button>
-            </div>
-          </form>
-        </div>
+
+    <h1 class="login__headline">Ask anything.<br />Watch it count.</h1>
+    <p class="login__sub fs-muted">
+      One question, one link, results arriving live. Nobody needs an account to answer.
+    </p>
+
+    <!-- A real tally, because that is the product. Static: this is an
+         illustration on an unauthenticated page, not live data. -->
+    <div class="login__demo" aria-hidden="true">
+      <p class="login__demo-q">Where should the Q1 offsite be?</p>
+      <div class="login__demo-row" *ngFor="let d of demo">
+        <span class="login__demo-name">{{ d.name }}</span>
+        <span class="fs-meter"><span [style.width.%]="d.pct"></span></span>
+        <span class="login__demo-pct figures">{{ d.pct }}%</span>
       </div>
-      <div
-        class="alert mt-2 alert-danger alert-dismissible fade show"
-        *ngIf="errorMessage != ''"
-        role="alert"
-      >
-        <span class="alert-inner--icon"><i class="ni"></i></span>
-        <span class="alert-inner--text"
-          ><strong></strong> {{ errorMessage }}</span
-        >
-        <button
-          type="button"
-          class="close"
-          data-dismiss="alert"
-          aria-label="Close"
-        >
-          <span aria-hidden="true">×</span>
-        </button>
-      </div>
-      <div class="row mt-3 d-none">
-        <div class="col-6">
-          <a href="javascript:void(0)" class="text-light"
-            ><small>Forgot password?</small></a
-          >
-        </div>
-        <div class="col-6 text-right">
-          <a [routerLink]="['/register']" class="text-light"
-            ><small>Create new account</small></a
-          >
-        </div>
-      </div>
+      <p class="login__demo-foot t-caption fs-subtle">312 votes &middot; closes in 2 days</p>
     </div>
-  </div>
+  </section>
+
+  <!-- Right: the one job of this screen. -->
+  <section class="login__panel">
+    <div class="login__card fs-materialize">
+      <h2 class="login__card-title">Sign in</h2>
+      <p class="login__card-sub fs-muted t-callout">
+        We only read your name, email and avatar.
+      </p>
+
+      <div class="login__providers">
+        <asl-google-signin-button
+          size="large"
+          text="Login with Google"
+          width="320"
+          theme="filled_black"
+          logo_alignment="left"
+        ></asl-google-signin-button>
+      </div>
+
+      <!-- Error feedback: says what went wrong. The old alert had a dismiss
+           button wired to data-dismiss with no JS behind it. -->
+      <p class="login__error" *ngIf="errorMessage" role="alert">
+        {{ errorMessage }}
+      </p>
+
+      <p class="login__legal t-footnote fs-subtle">
+        By continuing you agree to our
+        <a [routerLink]="['/terms']">terms</a> and
+        <a [routerLink]="['/privacy']">privacy policy</a>.
+      </p>
+    </div>
+  </section>
 </div>
