@@ -1,35 +1,85 @@
-<div class="header bg-gradient-darker pb-8 pt-5 pt-md-8">
-  <div class="container-fluid">
-    <div class="header-body">
-      <div class="row justify-content-center">
-        <div class="col-auto">
-          <h1 class="text-white">Poll Results!</h1>
-        </div>
-      </div>
+<!--
+  Rebuilt on the design system. The chart.js canvas is gone: it was invisible
+  to assistive technology, and the whole library loaded for one bar graph.
+  The figures are the subject of this page, so they are the largest thing on it.
+-->
+<div class="results fs-container">
+  <nav class="results__back">
+    <a class="fs-btn fs-btn--plain" [routerLink]="['/poll']">&larr; All polls</a>
+  </nav>
+
+  <header class="results__head">
+    <h2 class="results__question">{{ responseData.question }}</h2>
+    <p class="results__meta" *ngIf="loaded && !failed">
+      <span class="figures">{{ total }}</span>
+      {{ total === 1 ? 'vote' : 'votes' }} counted
+    </p>
+  </header>
+
+  <section class="results__fail" *ngIf="loaded && failed">
+    <h3 class="results__fail-title">We could not load that poll</h3>
+    <p class="results__fail-body">
+      The link may be wrong, or the poll may have been deleted.
+    </p>
+    <a class="fs-btn" [routerLink]="['/poll']">Back to your polls</a>
+  </section>
+
+  <section class="results__empty" *ngIf="loaded && !failed && total === 0">
+    <h3 class="results__empty-title">No votes yet</h3>
+    <p class="results__empty-body">
+      Share the link and the count starts the moment someone answers.
+    </p>
+  </section>
+
+  <!-- The headline figure: who is winning, and by how much. -->
+  <section class="lead" *ngIf="leader && total > 0">
+    <span class="lead__pct figures">{{ leader.pct }}<span class="lead__sign">%</span></span>
+    <span class="lead__who">
+      <strong class="lead__name">{{ leader.label }}</strong>
+      <span class="lead__margin">
+        {{ margin > 0 ? 'leading by ' + margin + ' points' : 'tied at the top' }}
+      </span>
+    </span>
+  </section>
+
+  <section class="tally" *ngIf="total > 0" aria-label="Results by option">
+    <div class="tally__row" *ngFor="let r of rows" [class.is-leading]="r.leading">
+      <span class="tally__label">{{ r.label }}</span>
+
+      <!-- A real meter, so the value is announced rather than drawn. -->
+      <span class="fs-meter tally__bar"
+            role="meter"
+            [attr.aria-valuenow]="r.pct"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-label]="r.label + ': ' + r.count + ' votes, ' + r.pct + ' percent'">
+        <span [style.width.%]="r.pct"></span>
+      </span>
+
+      <span class="tally__figs">
+        <span class="tally__pct figures">{{ r.pct }}%</span>
+        <span class="tally__count figures">{{ r.count }}</span>
+      </span>
     </div>
-  </div>
-  <div class="separator separator-bottom separator-skew zindex-100">
-    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
-      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
-    </svg>
-  </div>
-</div>
-<div class="container mt--100">
-  <div class="row justify-content-center">
-    <div class="col-lg-12 col-md-12">
-      <div class="card bg-secondary shadow-lg border-0">
-        <div class="card-header bg-transparent">
-          <div class="text-center h3">{{responseData.question}}</div>
-        </div>
-      </div>
+  </section>
+
+  <!-- Only rendered when the API actually returned regions. -->
+  <section class="tally tally--secondary" *ngIf="regions.length" aria-label="Results by region">
+    <h3 class="tally__title">Where the votes came from</h3>
+    <div class="tally__row" *ngFor="let r of regions">
+      <span class="tally__label">{{ r.label }}</span>
+      <span class="fs-meter tally__bar"
+            role="meter"
+            [attr.aria-valuenow]="r.pct"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-label]="r.label + ': ' + r.count + ' votes, ' + r.pct + ' percent'">
+        <span [style.width.%]="r.pct"></span>
+      </span>
+      <span class="tally__figs">
+        <span class="tally__pct figures">{{ r.pct }}%</span>
+        <span class="tally__count figures">{{ r.count }}</span>
+      </span>
     </div>
-  </div>
-  <div class="card pt--1">
-    <div class="card-body">
-      <div class="chart  h-auto">
-        <!-- Chart wrapper -->
-        <canvas id="chart-poll" class="chart-canvas"></canvas>
-      </div>
-    </div>
-  </div>
+  </section>
 </div>

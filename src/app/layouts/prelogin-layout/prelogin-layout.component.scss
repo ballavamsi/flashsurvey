@@ -77,7 +77,10 @@
   }
 }
 
-.shell__cta {
+// Scoped under .shell__nav deliberately: a bare .shell__cta (0,1,0) loses to
+// .shell__nav a (0,1,1) on colour, which left grey text on the accent fill at
+// 1.22:1. Matching the parent's specificity fixes it without !important.
+.shell__nav a.shell__cta {
   background: var(--c-accent);
   color: var(--c-text-on-accent);
   font-weight: 600;
@@ -86,6 +89,7 @@
     background: var(--c-accent-hover);
     color: var(--c-text-on-accent);
   }
+  &.is-active { color: var(--c-text-on-accent); }
   // Responds on press, not on release.
   &:active { transform: scale(0.97); }
 }

@@ -1,0 +1,130 @@
+@use '../../../../styles/type' as t;
+
+:host { display: block; }
+
+.results {
+  padding-block: var(--s-5) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.results__back { margin-bottom: calc(var(--s-3) * -1); }
+
+.results__question {
+  @include t.t-display;
+  font-size: clamp(1.625rem, 1.1rem + 2.2vw, 2.5rem);
+  margin: 0 0 var(--s-2);
+  max-width: 26ch;
+}
+
+.results__meta {
+  @include t.t-callout;
+  margin: 0;
+  color: var(--c-text-2);
+}
+
+// ---- failure / empty ------------------------------------------------------
+.results__fail,
+.results__empty {
+  padding: var(--s-7) var(--s-5);
+  text-align: center;
+  background: var(--c-fill);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--r-xl);
+}
+.results__fail-title,
+.results__empty-title { @include t.t-title2; margin: 0 0 var(--s-2); }
+.results__fail-body,
+.results__empty-body {
+  @include t.t-body;
+  margin: 0 auto var(--s-4);
+  max-width: 40ch;
+  color: var(--c-text-2);
+}
+
+// ---- the headline figure --------------------------------------------------
+.lead {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-2);
+}
+
+.lead__pct {
+  @include t.figures;
+  font-size: clamp(3.5rem, 2rem + 7vw, 6rem);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  color: var(--c-accent);
+}
+.lead__sign { font-size: 0.42em; letter-spacing: 0; }
+
+.lead__who {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding-bottom: 0.4rem;
+}
+.lead__name   { @include t.t-title2; }
+.lead__margin { @include t.t-footnote; color: var(--c-text-3); }
+
+// ---- the tally ------------------------------------------------------------
+.tally {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+}
+
+.tally--secondary { background: var(--c-fill); }
+
+.tally__title {
+  @include t.t-caption;
+  color: var(--c-text-3);
+  margin: 0 0 var(--s-2);
+}
+
+.tally__row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 10rem) 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: var(--s-2);
+}
+
+.tally__label {
+  @include t.t-callout;
+  color: var(--c-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// The leading row is marked by weight as well as colour, so it survives
+// greyscale and colour blindness.
+.is-leading {
+  .tally__label { color: var(--c-text); font-weight: 650; }
+  .tally__pct   { color: var(--c-accent); }
+  .fs-meter > span { background: var(--c-accent); }
+}
+
+.tally__bar { min-width: 3rem; }
+
+.tally__figs {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  justify-content: flex-end;
+  min-width: 5.5rem;
+}
+.tally__pct   { @include t.t-title3; @include t.figures; }
+.tally__count { @include t.t-footnote; @include t.figures; color: var(--c-text-3); }
