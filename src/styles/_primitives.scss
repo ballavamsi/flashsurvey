@@ -28,6 +28,24 @@ body {
 
 ::selection { background: var(--c-accent-wash); }
 
+// Argon and Bootstrap both set global heading and body colours. They load
+// before this file (see angular.json styles order), so reasserting the tokens
+// here makes the design system authoritative. Component style encapsulation
+// means a layout component cannot do this for its children -- it has to be
+// global.
+h1, h2, h3, h4, h5, h6 {
+  color: var(--c-text);
+}
+
+p, span, div, li, td, th, label {
+  // Only where nothing more specific has an opinion; inherits by default.
+  border-color: var(--c-separator);
+}
+
+a { color: var(--c-accent); }
+
+hr { border-color: var(--c-separator); }
+
 // ---- materials ------------------------------------------------------------
 // Chrome is a translucent layer that content scrolls underneath, with a bright
 // top edge reading as light catching the material.
@@ -62,6 +80,25 @@ body {
     background: linear-gradient(to bottom, var(--m-chrome-bg), transparent);
     pointer-events: none;
     opacity: 0.6;
+  }
+}
+
+// ---- routed page sizing ---------------------------------------------------
+// Must be global. Angular stamps the routed component's host with _nghost only,
+// never the parent layout's _ngcontent, so a layout-scoped selector cannot
+// reach it -- the rule silently does nothing.
+.shell__main {
+  // router-outlet is an anchor, not content; Angular inserts the component as
+  // its sibling. Left visible it becomes a flex child with real height.
+  > router-outlet { display: none; }
+
+  // The host must itself be a flex container, or the page's root element only
+  // grows to its content and leaves a gap below it.
+  > *:not(router-outlet) {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
 }
 

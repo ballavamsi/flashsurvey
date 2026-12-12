@@ -5,8 +5,11 @@
 
 .login {
   display: grid;
-  min-height: 100vh;
-  min-height: 100dvh;
+  // Fill whatever the shell leaves between chrome and footer. Forcing 100dvh
+  // here made the page taller than the viewport by exactly the header plus
+  // footer, so every public page scrolled for no reason.
+  flex: 1 1 auto;
+  min-height: 0;
   background: var(--c-bg);
 
   // One column until there is genuinely room for two.

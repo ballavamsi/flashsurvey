@@ -1,0 +1,142 @@
+@use '../../../styles/type' as t;
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--c-bg);
+  color: var(--c-text);
+
+  // Argon sets a heading colour globally, so any heading that does not set its
+  // own inherits a dark navy that is unreadable on a dark ground. Until Argon
+  // is removed, public pages reassert the token colour.
+  h1, h2, h3, h4, h5, h6 { color: var(--c-text); }
+}
+
+// ---- chrome ---------------------------------------------------------------
+.shell__bar { padding-inline: var(--s-4); }
+
+.shell__bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  min-height: 3.5rem;
+}
+
+.shell__brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border-radius: var(--r-xs);
+}
+
+.shell__logo {
+  display: block;
+  height: 1.5rem;
+  width: auto;
+}
+
+// Show the variant that suits the ground, in all three theme states.
+.shell__logo--dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    .shell__logo--light { display: none; }
+    .shell__logo--dark  { display: block; }
+  }
+}
+:root[data-theme='dark'] {
+  .shell__logo--light { display: none; }
+  .shell__logo--dark  { display: block; }
+}
+
+.shell__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+
+  a {
+    @include t.t-callout;
+    font-weight: 550;
+    color: var(--c-text-2);
+    text-decoration: none;
+    padding: 0.5rem var(--s-3);
+    border-radius: var(--r-pill);
+    transition:
+      color var(--mo-response-fast) var(--mo-ease),
+      background-color var(--mo-response-fast) var(--mo-ease),
+      transform var(--mo-response-fast) var(--mo-ease);
+
+    &:hover { color: var(--c-text); background: var(--c-fill); }
+    &.is-active { color: var(--c-text); }
+  }
+}
+
+.shell__cta {
+  background: var(--c-accent);
+  color: var(--c-text-on-accent);
+  font-weight: 600;
+
+  &:hover {
+    background: var(--c-accent-hover);
+    color: var(--c-text-on-accent);
+  }
+  // Responds on press, not on release.
+  &:active { transform: scale(0.97); }
+}
+
+// ---- main -----------------------------------------------------------------
+.shell__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+
+  // Sizing of the routed component lives in the global stylesheet: Angular
+  // gives the router-inserted host only an _nghost attribute, never this
+  // component's _ngcontent, so a scoped rule here cannot match it.
+}
+
+// ---- footer ---------------------------------------------------------------
+.shell__foot {
+  border-top: 1px solid var(--c-separator);
+  padding: var(--s-4);
+  background: var(--c-bg);
+}
+
+.shell__foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.shell__copy {
+  margin: 0;
+  color: var(--c-text-2);
+
+  a {
+    color: var(--c-text-2);
+    text-decoration: none;
+    &:hover { color: var(--c-accent); }
+  }
+}
+
+.shell__foot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+
+  a {
+    color: var(--c-text-2);
+    text-decoration: none;
+    &:hover { color: var(--c-accent); }
+  }
+}
