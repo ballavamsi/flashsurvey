@@ -161,18 +161,23 @@ export class ViewPollComponent implements OnInit, OnDestroy {
     return this.fg.get('options') as UntypedFormArray;
   }
 
+  /**
+   * Whether anything is picked. The template used to bind the submit button to
+   * fg.invalid, but the form has no validators, so it was never invalid and the
+   * button was always enabled -- you only found out nothing was selected from a
+   * snackbar after clicking.
+   */
+  get hasSelection(): boolean {
+    return this.selected.length > 0;
+  }
+
   // open snackbar
   openDismiss(message: string, buttontext: string) {
     this._snackBar.open(message, buttontext, {
       duration: 3000,
     });
   }
-  ngOnInit() {
-    var body = document.getElementsByTagName("body")[0];
-    body.classList.add("bg-default");
-  }
-  ngOnDestroy(): void {
-    var body = document.getElementsByTagName("body")[0];
-    body.classList.remove("bg-default");
-  }
+  ngOnInit(): void {}
+
+  ngOnDestroy(): void {}
 }
