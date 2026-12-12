@@ -1,0 +1,180 @@
+@use '../../../../styles/type' as t;
+
+:host { display: block; }
+
+.newsurvey {
+  padding-block: var(--s-5) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  max-width: 46rem;
+}
+
+.newsurvey__back { margin-bottom: calc(var(--s-3) * -1); }
+.newsurvey__title { @include t.t-title1; margin: 0 0 var(--s-3); }
+
+// ---- steps ----------------------------------------------------------------
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.steps__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--c-fill);
+  border: 1px solid transparent;
+  @include t.t-footnote;
+  font-weight: 600;
+  color: var(--c-text-3);
+}
+
+.steps__n {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--r-pill);
+  background: var(--c-fill-strong);
+  color: var(--c-text-3);
+  @include t.figures;
+  font-size: 0.75rem;
+}
+
+// Current step marked by border and weight as well as colour.
+.steps__item.is-current {
+  color: var(--c-text);
+  background: var(--c-accent-wash);
+  border-color: var(--c-accent);
+
+  .steps__n { background: var(--c-accent); color: var(--c-text-on-accent); }
+}
+
+.steps__item.is-done {
+  color: var(--c-success);
+  .steps__n { background: var(--c-success-wash); color: var(--c-success); }
+}
+
+// ---- panels ---------------------------------------------------------------
+.newsurvey__form { display: flex; flex-direction: column; gap: var(--s-4); }
+
+.panel {
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.panel__title { @include t.t-title3; margin: 0; }
+
+.newsurvey__area {
+  resize: vertical;
+  min-height: 5rem;
+  font-family: inherit;
+}
+
+.opt {
+  @include t.t-footnote;
+  font-weight: 400;
+  color: var(--c-text-3);
+}
+
+.hint {
+  @include t.t-footnote;
+  margin: 0;
+  color: var(--c-text-3);
+}
+.hint--error { color: var(--c-danger); font-weight: 550; }
+
+// ---- toggles --------------------------------------------------------------
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  min-height: 2.75rem;          // touch target
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition:
+    border-color var(--mo-response-fast) var(--mo-ease),
+    background-color var(--mo-response-fast) var(--mo-ease);
+
+  &:hover { background: var(--c-fill); }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  // Focus shows on the row, since the checkbox itself is hidden.
+  input:focus-visible ~ .toggle__box {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
+  input:checked ~ .toggle__box {
+    background: var(--c-accent);
+    border-color: var(--c-accent);
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.3125rem;
+      top: 0.125rem;
+      width: 0.3125rem;
+      height: 0.625rem;
+      border: solid var(--c-text-on-accent);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.toggle__box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-xs);
+  background: var(--c-bg);
+}
+
+.toggle__text {
+  @include t.t-callout;
+  color: var(--c-text);
+
+  small {
+    display: block;
+    @include t.t-footnote;
+    color: var(--c-text-3);
+    margin-top: 0.125rem;
+  }
+}
+
+// ---- questions step -------------------------------------------------------
+.panel--questions { gap: var(--s-3); }
+.qslot { display: block; }
+.newsurvey__addq { align-self: flex-start; }
+
+// ---- actions --------------------------------------------------------------
+.newsurvey__actions {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}

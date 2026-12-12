@@ -1,140 +1,136 @@
-<div class="header bg-gradient-info pb-8 pt-5 pt-md-8">
-  <div class="container-fluid">
-    <div class="header-body">
-      <form [formGroup]="fg" (ngSubmit)="onSubmit()">
-        <div class="row d-none"  [ngClass]="{'d-block':step==0}">
-          <div class="col-xl-12 order-xl-1">
-            <div class="card bg-secondary shadow">
-              <div class="card-header bg-white border-0">
-                <div class="row align-items-center">
-                  <div class="col-8">
-                    <h3 class="mb-0">NEW SURVEY</h3>
-                  </div>
-                  <div class="col-4 text-right">
-                    <a href="#!" class="btn btn-sm btn-primary d-none">Settings</a>
-                  </div>
-                </div>
-              </div>
-              <div class="card-body">
-                <h6 class="heading-small text-muted mb-4">Welcome page details</h6>
-                <div class="pl-lg-4">
-                  <div class="row">
-                    <div class="col-lg-12">
-                      <div class="form-group">
-                        <label class="form-control-label" for="input-welcome-message">Title<span
-                            class="pl-1 text-warning">*</span></label>
-                        <input type="text" id="input-welcome-message" required
-                          class="form-control form-control-alternative" placeholder="Welcome to {your} survey"
-                          formControlName="welcomeMessage">
-                      </div>
-                    </div>
-                  </div>
-                  <div class="row">
-                    <div class="col-lg-12">
-                      <div class="form-group">
-                        <label class="form-control-label" for="input-welcome-description">Description</label>
-                        <textarea type="text" id="input-welcome-description"
-                          class="form-control form-control-alternative" placeholder="Explain about the survey"
-                          formControlName="welcomeDescription"></textarea>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="row">
-                    <div class="col-lg-12">
-                      <div class="form-group">
-                        <label class="form-control-label" for="input-welcome-description"></label>
-                        <app-file-upload text="Upload welcome logo" (complete)="onFileComplete('welcomeImage',$event)">
-                        </app-file-upload>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <hr class="my-4" />
-                <h6 class="heading-small text-muted mb-4">Thanking page details</h6>
-                <div class="pl-lg-4">
-                  <div class="row">
-                    <div class="col-lg-12">
-                      <div class="form-group">
-                        <label class="form-control-label" for="input-thanking-message">Message<span
-                            class="pl-1 text-warning">*</span></label>
-                        <input type="text" id="input-thanking-message" required
-                          class="form-control form-control-alternative" placeholder="Thank {user} for his time"
-                          formControlName="endMessage">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <hr class="my-4" />
-                <h6 class="heading-small text-muted mb-4">Extra Features</h6>
-                <div class="pl-lg-4">
-                  <div class="row">
-                    <div class="col-lg-4">
-                      <div class="form-group">
-                        <div class="custom-control custom-checkbox mb-3">
-                          <input id="askEmailcheckbox" name="controlTypeaskEmail" class="custom-control-input"
-                            name="askEmail" formControlName="askEmail" type="checkbox">
-                          <label for="askEmailcheckbox" class="custom-control-label">Request user email adderess</label>
-                        </div>
-                        <div class="custom-control custom-checkbox mb-3">
-                          <input id="emailIdRequiredcheckbox" name="controlTypeaskEmail" class="custom-control-input"
-                            name="emailIdRequired" formControlName="emailIdRequired" type="checkbox" (change)="onEmailMandatoryChange()">
-                          <label for="emailIdRequiredcheckbox" class="custom-control-label">Make email mandatory</label>
-                        </div>
-                        <div class="custom-control custom-checkbox mb-3">
-                          <input id="enablePreviouscheckbox" name="controlTypeaskEmail" class="custom-control-input"
-                            name="enablePrevious" formControlName="enablePrevious" type="checkbox">
-                          <label for="enablePreviouscheckbox" class="custom-control-label">Allow user to navigate to
-                            previous question</label>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <button class="btn btn-icon btn-3 btn-primary" type="button" (click)="onClickNext()">
-                  <span class="btn-inner--text">Next</span>
-                  <!-- <span class="btn-inner--icon"><i class="ni ni-curved-next"></i></span> -->
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="row d-none" [ngClass]="{'d-block':step==1}">
-          <div class="col-xl-12 order-xl-1">
-            <div class="card bg-secondary shadow">
-              <div class="card-header bg-white border-0">
-                <div class="row align-items-center">
-                  <div class="col-8">
-                    <h3 class="mb-0">NEW SURVEY (QUESTIONS)</h3>
-                  </div>
-                  <div class="col-4 text-right">
-                    <a href="#!" class="btn btn-sm btn-primary d-none">Settings</a>
-                  </div>
-                </div>
-              </div>
-              <div class="card-body">
-                <div formArrayName="questions" class="pb-5" *ngFor="let eachQuestion of questions?.controls;let i=index"
-                  class="row container-fluid">
-                  <app-question class="w-100" [questionForm]="eachQuestion"
-                    (questionAdditionalInfo)="addQuestionOptions($event,i)" [formGroupName]="i" [idx]="i"
-                    (idxToRemove)="removeQuestion($event)" (IsSaved)="IsSavedCheck($event,i);"></app-question>
-                </div>
-                <div class="row justify-content-md-center">
-                  <button class="btn mt-3 btn-icon btn-3 btn-primary" type="button" *ngIf="displayAddQuestion"
-                    (click)="addNewQuestion()">Add New Question</button>
-                </div>
+<!--
+  Rebuilt on the design system. The two steps were both rendered and hidden
+  with Bootstrap's d-none/d-block, so they would both have appeared once
+  Bootstrap is removed. Only the active step is in the DOM now.
+-->
+<div class="newsurvey fs-container">
+  <nav class="newsurvey__back">
+    <a class="fs-btn fs-btn--plain" [routerLink]="['/survey']">&larr; All surveys</a>
+  </nav>
 
-                <div class="row">
-                  <button class="btn mt-3 btn-icon btn-3 btn-outline-primary" type="button" (click)="onClickBack()">
-                    <span class="btn-inner--text">Back</span>
-                  </button>
-                  <button class="btn mt-3 btn-icon btn-3 btn-primary" type="submit"
-                    [disabled]="fg.invalid || additionalValidations() != ''">Submit</button>
-                </div>
-              </div>
-            </div>
-          </div>
+  <header class="newsurvey__head">
+    <h2 class="newsurvey__title">New survey</h2>
+
+    <!-- Where you are, and where you are going. -->
+    <ol class="steps" aria-label="Progress">
+      <li class="steps__item" [class.is-current]="step === 0" [class.is-done]="step > 0"
+          [attr.aria-current]="step === 0 ? 'step' : null">
+        <span class="steps__n" aria-hidden="true">1</span> Details
+      </li>
+      <li class="steps__item" [class.is-current]="step === 1"
+          [attr.aria-current]="step === 1 ? 'step' : null">
+        <span class="steps__n" aria-hidden="true">2</span> Questions
+      </li>
+    </ol>
+  </header>
+
+  <form [formGroup]="fg" (ngSubmit)="onSubmit()" class="newsurvey__form">
+    <!-- ===== Step 1: details ===== -->
+    <ng-container *ngIf="step === 0">
+      <section class="panel">
+        <h3 class="panel__title">What people see first</h3>
+
+        <div class="fs-field">
+          <label class="fs-label" for="welcomeMessage">Welcome title</label>
+          <input class="fs-input" id="welcomeMessage" formControlName="welcomeMessage"
+                 placeholder="Tell us how onboarding went" autocomplete="off" />
+          <p class="hint hint--error"
+             *ngIf="fg.get('welcomeMessage')?.touched && fg.get('welcomeMessage')?.invalid">
+            A welcome title is required.
+          </p>
         </div>
-      </form>
-    </div>
-  </div>
+
+        <div class="fs-field">
+          <label class="fs-label" for="welcomeDescription">Welcome text <span class="opt">optional</span></label>
+          <textarea class="fs-input newsurvey__area" id="welcomeDescription" rows="3"
+                    formControlName="welcomeDescription"
+                    placeholder="A sentence or two about why you are asking."></textarea>
+        </div>
+
+        <div class="fs-field">
+          <span class="fs-label">Welcome image <span class="opt">optional</span></span>
+          <app-file-upload text="Upload welcome logo"
+                           (complete)="onFileComplete('welcomeImage', $event)"></app-file-upload>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3 class="panel__title">What people see at the end</h3>
+        <div class="fs-field">
+          <label class="fs-label" for="endMessage">Closing message</label>
+          <input class="fs-input" id="endMessage" formControlName="endMessage"
+                 placeholder="Thanks — that really helps." autocomplete="off" />
+          <p class="hint hint--error"
+             *ngIf="fg.get('endMessage')?.touched && fg.get('endMessage')?.invalid">
+            A closing message is required.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3 class="panel__title">Options</h3>
+
+        <label class="toggle">
+          <input type="checkbox" formControlName="askEmail" />
+          <span class="toggle__box" aria-hidden="true"></span>
+          <span class="toggle__text">
+            Ask for an email address
+            <small>So you can follow up on a response.</small>
+          </span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" formControlName="emailIdRequired" />
+          <span class="toggle__box" aria-hidden="true"></span>
+          <span class="toggle__text">
+            Make the email required
+            <small>People cannot submit without one.</small>
+          </span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" formControlName="enablePrevious" />
+          <span class="toggle__box" aria-hidden="true"></span>
+          <span class="toggle__text">
+            Allow going back
+            <small>People can return to an earlier question.</small>
+          </span>
+        </label>
+      </section>
+
+      <div class="newsurvey__actions">
+        <a class="fs-btn fs-btn--secondary" [routerLink]="['/survey']">Cancel</a>
+        <button type="button" class="fs-btn" (click)="onClickNext()">
+          Next: questions &rarr;
+        </button>
+      </div>
+    </ng-container>
+
+    <!-- ===== Step 2: questions ===== -->
+    <ng-container *ngIf="step === 1">
+      <section class="panel panel--questions" formArrayName="questions">
+        <h3 class="panel__title">Questions</h3>
+
+        <div class="qslot" *ngFor="let eachQuestion of questions?.controls; let i = index">
+          <app-question [questionForm]="eachQuestion"
+                        (questionAdditionalInfo)="addQuestionOptions($event, i)"
+                        [formGroupName]="i" [idx]="i"
+                        (idxToRemove)="removeQuestion($event)"
+                        (IsSaved)="IsSavedCheck($event, i);"></app-question>
+        </div>
+
+        <button class="fs-btn fs-btn--secondary newsurvey__addq" type="button"
+                *ngIf="displayAddQuestion" (click)="addNewQuestion()">
+          + Add another question
+        </button>
+      </section>
+
+      <div class="newsurvey__actions">
+        <button type="button" class="fs-btn fs-btn--secondary" (click)="onClickBack()">
+          &larr; Back
+        </button>
+        <button type="submit" class="fs-btn">Publish survey</button>
+      </div>
+    </ng-container>
+  </form>
 </div>
