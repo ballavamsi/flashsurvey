@@ -6,7 +6,7 @@ import {
   UntypedFormArray,
   UntypedFormControl,
 } from '@angular/forms';
-import { MatLegacySnackBar as MatSnackBar } from '@angular/material/legacy-snack-bar';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { OverlayService } from 'src/app/components/overlay/overlay.service';
 import { SurveyService } from 'src/app/services/survey/survey.service';
 import { Router } from '@angular/router';

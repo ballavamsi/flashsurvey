@@ -1,91 +1,122 @@
+// =============================================================================
+// flashsurvey — global stylesheet
+//
+// Replaces the previous legacy Material setup. mat.legacy-core(),
+// mat.all-legacy-component-typographies() and mat.all-legacy-component-themes()
+// were all removed in Angular 17, so this moves to the supported mixins now
+// rather than blocking the upgrade later.
+//
+// Bootstrap and Argon are still loaded from angular.json while templates are
+// rebuilt screen by screen; each converted screen stops depending on them, and
+// they come out once the last one does.
+// =============================================================================
 
-// Custom Theming for Angular Material
-// For more information: https://material.angular.io/guide/theming
 @use '@angular/material' as mat;
-//@import '~@angular/material/theming'; 
-// Plus imports for other components in your app.
+@use 'styles/tokens';
+@use 'styles/type';
+@use 'styles/primitives';
 
-// Include the common styles for Angular Material. We include this here so that you only
-// have to load a single css file for Angular Material in your app.
-// Be sure that you only ever include this mixin once!
-// TODO(v15): As of v15 mat.legacy-core no longer includes default typography styles.
-//  The following line adds:
-//    1. Default typography styles for all components
-//    2. Styles for typography hierarchy classes (e.g. .mat-headline-1)
-//  If you specify typography styles for the components you use elsewhere, you should delete this line.
-//  If you don't need the default component typographies but still want the hierarchy styles,
-//  you can delete this line and instead use:
-//    `@include mat.legacy-typography-hierarchy(mat.define-legacy-typography-config());`
-@include mat.all-legacy-component-typographies();
-@include mat.legacy-core();
+// ---- Material theme -------------------------------------------------------
+// A real palette rather than the stock indigo/pink. The accent matches
+// --c-accent in tokens so Material components and our own primitives agree.
+$fs-primary-palette: (
+  50:  #EEF1FC,
+  100: #D4DCF7,
+  200: #B7C4F1,
+  300: #99ABEA,
+  400: #8398E5,
+  500: #3A5BD9,
+  600: #3352C4,
+  700: #2B46A8,
+  800: #23388A,
+  900: #17265C,
+  contrast: (
+    50: #0C1220, 100: #0C1220, 200: #0C1220, 300: #0C1220, 400: #FFFFFF,
+    500: #FFFFFF, 600: #FFFFFF, 700: #FFFFFF, 800: #FFFFFF, 900: #FFFFFF,
+  )
+);
 
-// Define the palettes for your theme using the Material Design palettes available in palette.scss
-// (imported above). For each palette, you can optionally specify a default, lighter, and darker
-// hue. Available color palettes: https://material.io/design/color/
-$flashsurvey-primary: mat.define-palette(mat.$indigo-palette);
-$flashsurvey-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+$fs-accent-palette: (
+  50:  #E4F7F2,
+  100: #BCEBDE,
+  200: #90DEC9,
+  300: #61D0B3,
+  400: #3BC5A2,
+  500: #0E7C57,
+  600: #0C6E4D,
+  700: #0A5C41,
+  800: #084A34,
+  900: #053123,
+  contrast: (
+    50: #0C1220, 100: #0C1220, 200: #0C1220, 300: #0C1220, 400: #0C1220,
+    500: #FFFFFF, 600: #FFFFFF, 700: #FFFFFF, 800: #FFFFFF, 900: #FFFFFF,
+  )
+);
 
-// The warn palette is optional (defaults to red).
-$flashsurvey-warn: mat.define-palette(mat.$red-palette);
+$fs-primary: mat.define-palette($fs-primary-palette, 500);
+$fs-accent:  mat.define-palette($fs-accent-palette, 500);
+$fs-warn:    mat.define-palette(mat.$red-palette, 700);
 
-// Create the theme object (a Sass map containing all of the palettes).
-$flashsurvey-theme: mat.define-light-theme($flashsurvey-primary, $flashsurvey-accent, $flashsurvey-warn);
+// Typography built from the same discipline as styles/_type.scss: tracking and
+// leading are size-specific, and the system font leads the stack.
+$fs-typography: mat.define-typography-config(
+  $font-family: "-apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, sans-serif",
+  $headline-1: mat.define-typography-level(3.5rem, 1.04, 700, $letter-spacing: -0.028em),
+  $headline-2: mat.define-typography-level(2.125rem, 1.12, 700, $letter-spacing: -0.021em),
+  $headline-3: mat.define-typography-level(1.3125rem, 1.22, 600, $letter-spacing: -0.014em),
+  $headline-4: mat.define-typography-level(1.0625rem, 1.32, 600, $letter-spacing: -0.008em),
+  $body-1:     mat.define-typography-level(1rem, 1.55, 400),
+  $body-2:     mat.define-typography-level(0.9375rem, 1.45, 400),
+  $caption:    mat.define-typography-level(0.8125rem, 1.42, 400, $letter-spacing: 0.008em),
+  $button:     mat.define-typography-level(0.9375rem, 1.2, 600),
+);
 
-// Include theme styles for core and each component used in your app.
-// Alternatively, you can import and @include the theme mixins for each component
-// that you are using.
-@include mat.all-legacy-component-themes($flashsurvey-theme);
+$fs-theme-light: mat.define-light-theme((
+  color: (primary: $fs-primary, accent: $fs-accent, warn: $fs-warn),
+  typography: $fs-typography,
+  density: 0,
+));
 
-/* You can add global styles to this file, and also import other style files */
+$fs-theme-dark: mat.define-dark-theme((
+  color: (primary: $fs-primary, accent: $fs-accent, warn: $fs-warn),
+  typography: $fs-typography,
+  density: 0,
+));
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+// Emit base and typography once, then colour per scheme.
+@include mat.core();
+@include mat.all-component-typographies($fs-typography);
+@include mat.all-component-themes($fs-theme-light);
 
-.form-group .ng-invalid {
-  border:1px solid orange!important;
+// Same three-state scheme handling as the tokens: an explicit choice wins in
+// both directions, and the unstamped default follows the OS.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include mat.all-component-colors($fs-theme-dark);
+  }
+}
+:root[data-theme='dark'] {
+  @include mat.all-component-colors($fs-theme-dark);
 }
 
-.form-group .ng-valid {
-  border:1px solid greenyellow!important;
-}
+// ---- remaining global rules ----------------------------------------------
+// Kept from the previous stylesheet, minus the two rules that outlined every
+// untouched form control in orange or greenyellow on load. Inline validation
+// now lives on .fs-input and fires only once a field has been touched.
 
-.datepicker-div{
+.text-unwrap-normal { white-space: normal !important; }
+.cursor-pointer { cursor: pointer; }
+
+.datepicker-div {
   .btn-light {
-    border: 0px!important;
-    color: gray;
+    border: 0 !important;
+    color: var(--c-text-2);
     box-shadow: none;
-    background-color: white;
-    font-size: small;
+    background-color: var(--c-bg-elevated);
+    font-size: var(--t-footnote-size);
   }
-  .ngb-dp-week, .ngb-dp-header{
-    background-color: aliceblue;
+  .ngb-dp-week,
+  .ngb-dp-header {
+    background-color: var(--c-bg-sunken);
   }
-
-
 }
-
-
-.text-unwrap-normal{
-  white-space: normal!important;
-}
-
-.cursor-pointer{
-  cursor: pointer;
-}
-
-// .table-responsive {
-//   overflow: revert!important;
-// }
-// app-footer{
-//   display: flex;
-//   flex-direction: column;
-//   justify-content: flex-end;
-//   align-items: stretch;
-//   align-content: stretch;
-//   position: fixed;
-//   width: 95%;
-//   margin-left: 2.5%;
-//   background: transparent;
-//   bottom: 0;
-//   left: 0;
-// }

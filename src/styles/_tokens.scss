@@ -1,0 +1,162 @@
+// =============================================================================
+// Design tokens
+//
+// Every value here is a deliberate choice, not a default. Apple's "Craft"
+// principle: nothing is random. Spacing is in rem so that a larger system text
+// size scales the layout with the text rather than breaking it (Dynamic Type).
+// =============================================================================
+
+:root {
+  // ---- colour: light ------------------------------------------------------
+  // Neutrals carry a slight cool bias toward the accent so they read as chosen
+  // rather than inherited mid-grey.
+  --c-bg:            #F7F8FA;
+  --c-bg-elevated:   #FFFFFF;
+  --c-bg-sunken:     #EFF1F5;
+  --c-fill:          rgba(17, 24, 39, 0.045);
+  --c-fill-strong:   rgba(17, 24, 39, 0.085);
+
+  --c-text:          #0C1220;
+  --c-text-2:        #434E65;
+  --c-text-3:        #6B7689;
+  --c-text-on-accent:#FFFFFF;
+
+  --c-separator:     rgba(17, 24, 39, 0.10);
+  --c-border:        rgba(17, 24, 39, 0.14);
+
+  // One accent. Semantic colours are separate and never double as the accent.
+  --c-accent:        #3A5BD9;
+  --c-accent-hover:  #2F4CC0;
+  --c-accent-wash:   rgba(58, 91, 217, 0.10);
+
+  --c-success:       #0E7C57;
+  --c-success-wash:  rgba(14, 124, 87, 0.12);
+  --c-warning:       #8A5A00;
+  --c-warning-wash:  rgba(138, 90, 0, 0.12);
+  --c-danger:        #B3261E;
+  --c-danger-wash:   rgba(179, 38, 30, 0.12);
+
+  // ---- materials ----------------------------------------------------------
+  // Translucent layers that content scrolls beneath, rather than opaque bars.
+  // Heavier material separates structure; lighter material draws attention to
+  // interactive things. Never stack two light materials.
+  --m-chrome-bg:     rgba(255, 255, 255, 0.72);
+  --m-chrome-blur:   saturate(180%) blur(20px);
+  --m-chrome-edge:   rgba(255, 255, 255, 0.55);
+  --m-sheet-bg:      rgba(255, 255, 255, 0.86);
+  --m-sheet-blur:    saturate(180%) blur(30px);
+  --m-scrim:         rgba(12, 18, 32, 0.32);
+
+  // Bigger surfaces read as thicker: more blur, deeper shadow.
+  --e-1: 0 1px 2px rgba(12, 18, 32, 0.05);
+  --e-2: 0 1px 2px rgba(12, 18, 32, 0.05), 0 4px 12px -4px rgba(12, 18, 32, 0.10);
+  --e-3: 0 1px 3px rgba(12, 18, 32, 0.06), 0 12px 32px -12px rgba(12, 18, 32, 0.18);
+  --e-4: 0 2px 4px rgba(12, 18, 32, 0.07), 0 28px 64px -24px rgba(12, 18, 32, 0.28);
+
+  // ---- radii --------------------------------------------------------------
+  --r-xs: 0.375rem;
+  --r-sm: 0.625rem;
+  --r-md: 0.875rem;
+  --r-lg: 1.25rem;
+  --r-xl: 1.75rem;
+  --r-pill: 999px;
+
+  // ---- spacing: 4px base, rem so it scales with text ----------------------
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 2.75rem;
+  --s-8: 4rem;
+
+  // ---- motion -------------------------------------------------------------
+  // Apple's two designer-facing parameters, not mass/stiffness/damping.
+  // Critically damped by default; bounce only where a gesture carried momentum.
+  --mo-response:      0.34s;   // how fast it reaches target
+  --mo-response-fast: 0.18s;
+  --mo-response-slow: 0.5s;
+
+  // Critically damped — graceful, no overshoot. The default for everything.
+  --mo-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  // Mirror of the above, for the return leg of a reversible transition.
+  --mo-ease-reverse: cubic-bezier(1, 0, 0.68, 0.28);
+  // Slight overshoot. Only for momentum-driven motion.
+  --mo-ease-bounce: cubic-bezier(0.22, 1.2, 0.36, 1);
+
+  --z-chrome: 100;
+  --z-sheet: 200;
+  --z-scrim: 190;
+  --z-toast: 300;
+}
+
+// ---- colour: dark ---------------------------------------------------------
+// Not a naive inversion. Elevated surfaces get lighter as they rise, the accent
+// is lifted so it still reads on a dark ground, and semantic washes keep their
+// contrast rather than their opacity.
+@mixin dark-tokens {
+  --c-bg:            #0B0E14;
+  --c-bg-elevated:   #141922;
+  --c-bg-sunken:     #070A0F;
+  --c-fill:          rgba(255, 255, 255, 0.055);
+  --c-fill-strong:   rgba(255, 255, 255, 0.10);
+
+  --c-text:          #F2F4F8;
+  --c-text-2:        #B4BDCC;
+  --c-text-3:        #7F8A9C;
+  --c-text-on-accent:#0B0E14;
+
+  --c-separator:     rgba(255, 255, 255, 0.10);
+  --c-border:        rgba(255, 255, 255, 0.16);
+
+  --c-accent:        #8FA6FF;
+  --c-accent-hover:  #A8B9FF;
+  --c-accent-wash:   rgba(143, 166, 255, 0.16);
+
+  --c-success:       #4ED6A1;
+  --c-success-wash:  rgba(78, 214, 161, 0.16);
+  --c-warning:       #E8B259;
+  --c-warning-wash:  rgba(232, 178, 89, 0.16);
+  --c-danger:        #FF8A80;
+  --c-danger-wash:   rgba(255, 138, 128, 0.16);
+
+  --m-chrome-bg:     rgba(20, 25, 34, 0.72);
+  --m-chrome-edge:   rgba(255, 255, 255, 0.10);
+  --m-sheet-bg:      rgba(20, 25, 34, 0.88);
+  --m-scrim:         rgba(0, 0, 0, 0.55);
+
+  --e-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --e-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+  --e-3: 0 1px 3px rgba(0, 0, 0, 0.55), 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+  --e-4: 0 2px 4px rgba(0, 0, 0, 0.6), 0 28px 64px -24px rgba(0, 0, 0, 0.9);
+}
+
+// Three states, not two: an explicit choice wins in both directions, and the
+// un-stamped default follows the OS.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { @include dark-tokens; }
+}
+:root[data-theme='dark'] { @include dark-tokens; }
+
+// ---- accessibility preferences -------------------------------------------
+// Reduced transparency means frostier, not broken: raise opacity, drop blur.
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --m-chrome-bg: var(--c-bg-elevated);
+    --m-sheet-bg:  var(--c-bg-elevated);
+    --m-chrome-blur: none;
+    --m-sheet-blur:  none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --c-separator: rgba(12, 18, 32, 0.4);
+    --c-border:    rgba(12, 18, 32, 0.6);
+    --c-text-2:    #2A3348;
+    --c-text-3:    #434E65;
+    --m-chrome-bg: var(--c-bg-elevated);
+    --m-chrome-blur: none;
+  }
+}
