@@ -5,10 +5,7 @@ import { PollComponent } from './../../pages/poll/poll.component';
 import { Routes } from '@angular/router';
 
 import { DashboardComponent } from '../../pages/dashboard/dashboard.component';
-import { IconsComponent } from '../../pages/icons/icons.component';
-import { MapsComponent } from '../../pages/maps/maps.component';
 import { UserProfileComponent } from '../../pages/user-profile/user-profile.component';
-import { TablesComponent } from '../../pages/tables/tables.component';
 import { AuthGuardService } from 'src/app/services/auth/auth-guard.service';
 import { CreateSurveyComponent } from 'src/app/pages/survey/create-survey/create-survey.component';
 import { ResultSurveyComponent } from 'src/app/pages/survey/result-survey/result-survey.component';

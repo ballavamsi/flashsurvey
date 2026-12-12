@@ -7,7 +7,11 @@ export const environment = {
   // API_URL: "http://localhost:6611/api",
   //API_URL: "http://localhost:5000/api",
   // API_URL: "https://freepoll-api.loca.lt/api",
-  API_URL: 'https://oneapigw.loca.lt/api',
+  // Dev only -- production builds use environment.prod.ts via angular.json
+  // fileReplacements, so this never ships. Points straight at the local
+  // freepoll container, bypassing the oneapigw tunnel.
+  API_URL: 'http://localhost:6611/api',
+  // API_URL: 'https://oneapigw.loca.lt/api',
 };
 
 /*
