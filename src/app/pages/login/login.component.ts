@@ -64,11 +64,31 @@ export class LoginComponent implements OnInit, OnDestroy {
       loginUser.name = user.firstName;
       loginUser.email = user.email;
 
-      platformDetails.platform = 'google';
+      // Was hardcoded to 'google', so a Facebook sign-in was reported to the
+      // API as a Google one. user.provider is what was actually used.
+      platformDetails.platform = (user.provider || this.platform || 'google')
+        .toString()
+        .toLowerCase();
+
+      // The credential the API verifies with the provider. Google issues an
+      // id_token; Facebook returns an access token. Without this the API has
+      // nothing to check and answers 401.
+      platformDetails.token = user.idToken || user.authToken;
+
       platformDetails.platformid = user.id;
       platformDetails.platformImage = user.photoUrl;
 
       loginUser.platformdetail = platformDetails;
+
+      if (!platformDetails.token) {
+        this._overlayService.hide();
+        this.errorMessage =
+          'Sign-in did not return a token from ' +
+          platformDetails.platform +
+          '. Please try again.';
+        return;
+      }
+
       this._userService.signInUser(loginUser).subscribe(
         (data) => {
           this.storageService.setSession(
@@ -87,6 +107,11 @@ export class LoginComponent implements OnInit, OnDestroy {
               break;
             case 'InvalidUser':
               this.errorMessage = 'Invalid user detected.';
+              break;
+            case 'Unauthorized User':
+              // The API could not verify the credential with the provider.
+              this.errorMessage =
+                'We could not verify that sign-in. Please try again.';
               break;
             default:
               this.errorMessage =
@@ -130,14 +155,12 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   onSubmit() {
-    if (this.fg.valid) {
-      let data = this.fg.value;
-      if (data.email.endsWith('.com')) {
-        this.storageService.setSession('username', data.email);
-        this.router.navigate(['/dashboard']);
-      } else {
-        this.errorMessage = 'Incorrect credentails';
-      }
-    }
+    // This used to navigate straight to /dashboard for any address ending in
+    // '.com', with no API call and no credential check of any kind. There is no
+    // password login on the API side -- accounts are created through a social
+    // provider and have an empty Password column -- so the form could only ever
+    // have been a way in without signing in.
+    this.errorMessage =
+      'Email and password sign-in is not available. Please use Google or Facebook.';
   }
 }
