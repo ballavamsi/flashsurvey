@@ -1,41 +1,43 @@
-<button class="btn btn-icon btn-3 btn-outline-primary" type="button" (click)="onClick()">
-  <span class="btn-inner--icon"><i class="ni ni-cloud-upload-96"></i></span>
-  <span class="btn-inner--text">{{text}}</span>
-</button>
-<br/>
-<ul>
-  <li *ngFor="let file of files" [@fadeInOut]="file.state">
-        <!-- <mat-progress-bar [value]="file.progress"></mat-progress-bar> -->
-        <div class="progress-wrapper">
-          <div class="progress-info">
-            <div class="progress-label">
-              <span>{{file.data.name}}</span>
-            </div>
-            <div class="progress-percentage">
-              <span>{{file.progress}} %</span>
-            </div>
-          </div>
-          <div class="progress">
-            <div class="progress-bar bg-success" role="progressbar" [attr.aria-valuenow]="file.progress" aria-valuemin="0" aria-valuemax="100" [style.width]="file.progress+'%'"></div>
-          </div>
-          <div class="progress-info">
-            <div class="progress-label">
-              <button type="button" (click)="retryFile(file)" *ngIf="file.canRetry" class="btn btn-primary btn-sm">Retry</button>
-              <button type="button" (click)="cancelFile(file)" *ngIf="file.canCancel" class="btn btn-warning btn-sm">Cancel</button>
-              <button type="button" *ngIf="file.uploaded" class="btn btn-success btn-sm">Done</button>
-            </div>
-          </div>
-        </div>
-        <!-- <span id="file-label">
+<!--
+  Rebuilt on the design system. Argon's ni-* icon font and Bootstrap progress
+  bars are replaced with an inline SVG and the shared meter, so this component
+  does not depend on the vendor stylesheets.
+-->
+<div class="upload">
+  <button class="fs-btn fs-btn--secondary upload__trigger" type="button" (click)="onClick()">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M12 16V4m0 0L8 8m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    {{ text }}
+  </button>
 
-        <a title="Retry" (click)="retryFile(file)" *ngIf="file.canRetry">
-        <mat-icon>refresh</mat-icon></a>
-        <a title="Cancel" (click)="cancelFile(file)" *ngIf="file.canCancel">
-        <mat-icon>cancel</mat-icon></a>
-        <a title="Done"  *ngIf="file.uploaded">
-          <mat-icon style="color:greenyellow">done</mat-icon></a>
-        </span> -->
-  </li>
-</ul>
-<!-- <mat-hint style="opacity: 0.6; font-size: 0.8rem;">Note: Images will display only for 14 days from date of upload</mat-hint> -->
-<input type="file" id="fileUpload" name="fileUpload" accept="{{accept}}" style="display:none;"/>
+  <ul class="upload__list" *ngIf="files?.length">
+    <li class="upfile" *ngFor="let file of files" [@fadeInOut]="file.state">
+      <div class="upfile__top">
+        <span class="upfile__name">{{ file.data.name }}</span>
+        <span class="upfile__pct figures">{{ file.progress }}%</span>
+      </div>
+
+      <span class="fs-meter upfile__bar"
+            role="progressbar"
+            [attr.aria-valuenow]="file.progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-label]="'Uploading ' + file.data.name">
+        <span [style.width.%]="file.progress"></span>
+      </span>
+
+      <div class="upfile__actions">
+        <button type="button" class="fs-btn fs-btn--plain upfile__act"
+                (click)="retryFile(file)" *ngIf="file.canRetry">Retry</button>
+        <button type="button" class="fs-btn fs-btn--plain upfile__act upfile__act--cancel"
+                (click)="cancelFile(file)" *ngIf="file.canCancel">Cancel</button>
+        <span class="fs-pill fs-pill--live" *ngIf="file.uploaded">Uploaded</span>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<input type="file" id="fileUpload" name="fileUpload" [attr.accept]="accept" class="fs-sr-only" />

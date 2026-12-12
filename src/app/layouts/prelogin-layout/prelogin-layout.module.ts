@@ -7,7 +7,6 @@ import { PreLoginLayoutRoutes } from "./prelogin-layout.routing";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 
 import { LoginComponent } from "../../pages/login/login.component";
-import { RegisterComponent } from "../../pages/register/register.component";
 import { ThankyouComponent } from "src/app/pages/thankyou/thankyou.component";
 import { ResultsPollComponent } from "src/app/pages/poll/results-poll/results-poll.component";
 import {
@@ -35,7 +34,6 @@ import { StarRatingComponent } from "src/app/components/star-rating/star-rating.
   ],
   declarations: [
     LoginComponent,
-    RegisterComponent,
     ViewPollComponent,
     ResultsPollComponent,
     ViewSurveyComponent,

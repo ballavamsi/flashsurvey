@@ -1,5 +1,45 @@
-// button{
-//   height: 20px;
-//   width: 25px;
-//   line-height: 20px;
-// }
+@use '../../../styles/type' as t;
+
+.stars {
+  display: flex;
+  gap: var(--s-1);
+  flex-wrap: wrap;
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;          // WCAG 2.5.8 and Apple touch target
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  color: var(--c-border);
+  transition:
+    color var(--mo-response-fast) var(--mo-ease),
+    transform var(--mo-response-fast) var(--mo-ease);
+
+  svg { fill: currentColor; }
+
+  &:hover:not(:disabled) { color: var(--c-warning); }
+  // Feedback on press, not on release.
+  &:active:not(:disabled) { transform: scale(0.92); }
+
+  &:disabled { cursor: default; opacity: 0.6; }
+
+  // Filled state is carried by fill AND a slight scale, so it reads without
+  // relying on colour alone.
+  &.is-filled {
+    color: var(--c-warning);
+    transform: scale(1.04);
+  }
+}
+
+.stars__error {
+  @include t.t-footnote;
+  margin: var(--s-2) 0 0;
+  color: var(--c-danger);
+  font-weight: 550;
+}

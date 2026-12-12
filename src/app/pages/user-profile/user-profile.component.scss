@@ -1,0 +1,78 @@
+@use '../../../styles/type' as t;
+
+:host { display: block; }
+
+.profile {
+  padding-block: var(--s-6) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  max-width: 44rem;
+}
+
+.profile__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.profile__avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--r-pill);
+  object-fit: cover;
+  background: var(--c-fill-strong);
+}
+
+.profile__name  { @include t.t-title1; margin: 0 0 0.125rem; }
+.profile__email { @include t.t-callout; margin: 0; color: var(--c-text-2); }
+
+.panel {
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  align-items: flex-start;
+}
+
+.panel__title { @include t.t-title3; margin: 0; }
+.panel__note {
+  @include t.t-footnote;
+  margin: 0;
+  color: var(--c-text-3);
+  max-width: 54ch;
+}
+
+.facts {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--s-3);
+  align-items: baseline;
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--c-separator);
+
+  &:last-child { border-bottom: 0; }
+
+  dt {
+    @include t.t-footnote;
+    color: var(--c-text-3);
+    font-weight: 600;
+  }
+  dd {
+    @include t.t-body;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

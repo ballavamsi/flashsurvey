@@ -4,7 +4,6 @@ import { LandingComponent } from './../../pages/landing/landing.component';
 import { Routes } from '@angular/router';
 
 import { LoginComponent } from '../../pages/login/login.component';
-import { RegisterComponent } from '../../pages/register/register.component';
 import { ThankyouComponent } from 'src/app/pages/thankyou/thankyou.component';
 import { ResultsPollComponent } from 'src/app/pages/poll/results-poll/results-poll.component';
 import { PrivacyComponent } from 'src/app/pages/privacy/privacy.component';
@@ -19,7 +18,6 @@ export const PreLoginLayoutRoutes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'logout', component: LogoutComponent },
 
-  // { path: 'register', component: RegisterComponent },
   { path: 'about-us', component: AboutUsComponent },
   { path: 'privacy', component: PrivacyComponent },
   { path: 'terms', component: TermsComponent },
