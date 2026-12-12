@@ -1,0 +1,223 @@
+@use '../../../styles/type' as t;
+
+:host { display: block; }
+
+.polls {
+  padding-block: var(--s-6) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.polls__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+.polls__title { @include t.t-title1; margin: 0 0 var(--s-1); }
+.polls__sub   { @include t.t-callout; margin: 0; color: var(--c-text-2); }
+
+// ---- empty ----------------------------------------------------------------
+.polls__empty {
+  padding: var(--s-7) var(--s-5);
+  text-align: center;
+  background: var(--c-fill);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--r-xl);
+}
+.polls__empty-title { @include t.t-title2; margin: 0 0 var(--s-2); }
+.polls__empty-body {
+  @include t.t-body;
+  margin: 0 auto var(--s-5);
+  max-width: 40ch;
+  color: var(--c-text-2);
+}
+
+// ---- list -----------------------------------------------------------------
+// One grid definition drives the header row and every poll row, so columns
+// stay aligned without a <table> that cannot reflow on a phone.
+$cols: minmax(0, 1fr) 5.5rem 7rem 7.5rem auto;
+
+.polls__list {
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.polls__head-row {
+  display: none;
+
+  @media (min-width: 64rem) {
+    display: grid;
+    grid-template-columns: $cols;
+    gap: var(--s-4);
+    align-items: center;
+    padding: var(--s-3) var(--s-4);
+    background: var(--c-fill);
+    border-bottom: 1px solid var(--c-separator);
+
+    span { @include t.t-caption; color: var(--c-text-3); }
+  }
+}
+.polls__head-actions { text-align: right; }
+
+.poll {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-2) var(--s-4);
+  align-items: center;
+  padding: var(--s-4);
+  border-bottom: 1px solid var(--c-separator);
+
+  &:last-child { border-bottom: 0; }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: $cols;
+    padding: var(--s-3) var(--s-4);
+  }
+}
+
+.poll__main { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+
+.poll__name {
+  @include t.t-title3;
+  // WCAG 2.5.8: a block link in a list is a target, not inline prose, so it
+  // needs real height rather than just its line box.
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  color: var(--c-text);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover { color: var(--c-accent); }
+}
+
+.poll__code {
+  @include t.t-footnote;
+  color: var(--c-text-3);
+}
+
+.poll__votes {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-1);
+
+  @media (min-width: 64rem) { flex-direction: column; gap: 0; }
+}
+.poll__votes-n { @include t.t-title3; @include t.figures; }
+.poll__votes-l { @include t.t-footnote; color: var(--c-text-3); }
+
+.poll__date {
+  @include t.t-footnote;
+  color: var(--c-text-2);
+  grid-column: 1;
+
+  @media (min-width: 64rem) { grid-column: auto; }
+}
+
+.poll__actions {
+  display: flex;
+  gap: var(--s-2);
+  justify-content: flex-end;
+  grid-column: 1 / -1;
+
+  @media (min-width: 64rem) { grid-column: auto; }
+}
+
+.poll__act {
+  min-height: 2.25rem;
+  padding-inline: var(--s-3);
+  @include t.t-footnote;
+  font-weight: 600;
+}
+.poll__act--danger {
+  color: var(--c-danger);
+  &:hover { background: var(--c-danger-wash); }
+}
+
+// ---- pager ----------------------------------------------------------------
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s-1);
+  flex-wrap: wrap;
+}
+
+.pager__btn,
+.pager__num {
+  min-width: 2.75rem;
+  min-height: 2.75rem;      // WCAG 2.5.8 and Apple touch target
+  padding-inline: var(--s-2);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-sm);
+  background: var(--c-bg-elevated);
+  color: var(--c-text-2);
+  font-family: inherit;
+  @include t.t-callout;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--mo-response-fast) var(--mo-ease),
+    transform var(--mo-response-fast) var(--mo-ease);
+
+  &:hover:not(:disabled) { background: var(--c-fill); color: var(--c-text); }
+  &:active:not(:disabled) { transform: scale(0.97); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.pager__num.is-current {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-text-on-accent);
+}
+
+// ---- confirmation dialog --------------------------------------------------
+.confirm {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: var(--s-5);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-xl);
+  background: var(--m-sheet-bg);
+  backdrop-filter: var(--m-sheet-blur);
+  -webkit-backdrop-filter: var(--m-sheet-blur);
+  box-shadow: var(--e-4);
+  color: var(--c-text);
+
+  // Materialise rather than fade: the surface arrives as a real material.
+  &[open] { animation: fs-materialize var(--mo-response) var(--mo-ease) both; }
+
+  // A destructive, blocking task dims the background behind it.
+  &::backdrop { background: var(--m-scrim); backdrop-filter: blur(2px); }
+}
+
+.confirm__title { @include t.t-title2; margin: 0 0 var(--s-2); }
+
+.confirm__body {
+  @include t.t-body;
+  margin: 0 0 var(--s-5);
+  color: var(--c-text-2);
+}
+
+.confirm__code {
+  @include t.t-footnote;
+  display: inline-block;
+  padding: 0.0625rem var(--s-1);
+  margin-inline: 0.125rem;
+  border-radius: var(--r-xs);
+  background: var(--c-fill-strong);
+  color: var(--c-text-3);
+}
+
+.confirm__actions {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}

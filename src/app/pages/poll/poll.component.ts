@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { PollViewModel, UserPollsViewModel, UserPollsResponseModel } from 'src/app/models/poll';
 import { PollService } from 'src/app/services/poll/poll.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -12,6 +12,10 @@ import { OverlayService } from 'src/app/components/overlay/overlay.service';
   styleUrls: ['./poll.component.scss']
 })
 export class PollComponent implements OnInit {
+  // The delete confirmation is a native <dialog>: focus trapping, Escape to
+  // dismiss and top-layer rendering come free, where the previous Bootstrap
+  // modal needed bootstrap.js and jQuery just to open.
+  @ViewChild('deleteDialog') deleteDialog!: ElementRef<HTMLDialogElement>;
 
   currentPoll = new PollViewModel();
   pageNumber = 0;
@@ -53,6 +57,22 @@ export class PollComponent implements OnInit {
     this.currentPoll.name = pollName;
     this.currentPoll.pollGuid = pollGuid;
     this.currentPoll.pollId = pollId;
+    this.deleteDialog?.nativeElement.showModal();
+  }
+
+  closeDialog() {
+    this.deleteDialog?.nativeElement.close();
+  }
+
+  onDialogClose() {
+    // Covers Escape as well as the buttons, so state never goes stale.
+    this.currentPoll = new PollViewModel();
+  }
+
+  confirmDelete() {
+    const id = this.currentPoll.pollId;
+    this.closeDialog();
+    this.deletePoll(id);
   }
 
   counter(i: number) {
