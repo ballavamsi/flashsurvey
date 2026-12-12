@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { SurveyModel, UserSurveysResponseModel, UserSurveysViewModel } from 'src/app/models/survey';
 import { SurveyService } from 'src/app/services/survey/survey.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -10,6 +10,9 @@ import { OverlayService } from 'src/app/components/overlay/overlay.service';
   styleUrls: ['./survey.component.scss']
 })
 export class SurveyComponent implements OnInit {
+  // Native <dialog>: focus trapping, Escape and top-layer rendering come free,
+  // where the previous Bootstrap modal needed bootstrap.js and jQuery to open.
+  @ViewChild('deleteDialog') deleteDialog!: ElementRef<HTMLDialogElement>;
 
   currentSurvey = new SurveyModel();
   userSurveys: UserSurveysViewModel[];
@@ -37,6 +40,22 @@ export class SurveyComponent implements OnInit {
     this.currentSurvey.welcometitle = surveyName;
     this.currentSurvey.surveyGuid = surveyGuid;
     this.currentSurvey.surveyId = surveyId;
+    this.deleteDialog?.nativeElement.showModal();
+  }
+
+  closeDialog() {
+    this.deleteDialog?.nativeElement.close();
+  }
+
+  onDialogClose() {
+    // Covers Escape as well as the buttons, so state never goes stale.
+    this.currentSurvey = new SurveyModel();
+  }
+
+  confirmDelete() {
+    const id = this.currentSurvey.surveyId;
+    this.closeDialog();
+    this.deleteSurvey(id);
   }
 
   counter(i: number) {
