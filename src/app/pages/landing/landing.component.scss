@@ -192,7 +192,7 @@
   height: 100%;
   width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--c-accent), var(--c-success));
+  background: var(--c-accent);
   // Eases to its value and stops. A bar that overshoots implies the count did.
   animation: tally-fill 1.1s var(--mo-ease) both;
   animation-delay: var(--d, 0s);
