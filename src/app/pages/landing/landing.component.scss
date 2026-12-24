@@ -10,14 +10,12 @@
   overflow: hidden;
   padding-block: var(--s-8);
 
-  // Depth from two soft washes rather than a gradient slab with a skewed SVG.
+  // One soft accent wash for depth: the same single colour as the rest of the app.
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(46rem 24rem at 78% -14%, var(--c-accent-wash), transparent 62%),
-      radial-gradient(34rem 20rem at -4% 110%, var(--c-success-wash), transparent 66%);
+    background: radial-gradient(46rem 24rem at 78% -14%, var(--c-accent-wash), transparent 62%);
     pointer-events: none;
   }
 }

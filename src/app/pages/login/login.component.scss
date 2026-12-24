@@ -28,15 +28,13 @@
   padding: var(--s-7) var(--s-5);
   overflow: hidden;
 
-  // Depth without a gradient hero: two soft, off-centre washes, kept very low
-  // contrast so the type stays the loudest thing on the panel.
+  // One soft accent wash, kept very low contrast so the type stays the loudest
+  // thing on the panel.
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(42rem 22rem at 86% -12%, var(--c-accent-wash), transparent 62%),
-      radial-gradient(32rem 18rem at -6% 108%, var(--c-success-wash), transparent 66%);
+    background: radial-gradient(42rem 22rem at 86% -12%, var(--c-accent-wash), transparent 62%);
     pointer-events: none;
   }
 
