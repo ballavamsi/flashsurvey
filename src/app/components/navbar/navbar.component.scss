@@ -71,9 +71,8 @@
   top: calc(100% + var(--s-1));
   right: 0;
   z-index: var(--z-chrome);
-  background: var(--m-sheet-bg);
-  backdrop-filter: var(--m-sheet-blur);
-  -webkit-backdrop-filter: var(--m-sheet-blur);
+  // Opaque on purpose: page text must not show through the menu.
+  background: var(--c-bg-elevated);
   border: 1px solid var(--c-separator);
   border-radius: var(--r-md);
   box-shadow: var(--e-3);
