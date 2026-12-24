@@ -58,7 +58,15 @@
   @media (min-width: 30rem) { display: inline; }
 }
 
+// The menu floats over the page. It must never take up space in the top bar,
+// or opening it pushes the whole page down.
+.topbar__user { position: relative; }
+
 .topbar__menu {
+  position: absolute;
+  top: calc(100% + var(--s-1));
+  right: 0;
+  z-index: var(--z-chrome);
   background: var(--m-sheet-bg);
   backdrop-filter: var(--m-sheet-blur);
   -webkit-backdrop-filter: var(--m-sheet-blur);

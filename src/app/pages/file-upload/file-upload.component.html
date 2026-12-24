@@ -40,4 +40,5 @@
   </ul>
 </div>
 
-<input type="file" id="fileUpload" name="fileUpload" [attr.accept]="accept" class="fs-sr-only" />
+<input type="file" id="fileUpload" name="fileUpload" [attr.accept]="accept" class="fs-sr-only"
+       [attr.aria-label]="text || 'Choose file'" />
