@@ -7,6 +7,7 @@
 <div class="landing">
   <section class="hero">
     <div class="hero__inner fs-container">
+     <div class="hero__copy">
       <h1 class="hero__title">Ask anything.<br />Watch it count.</h1>
       <p class="hero__lead">
         Create a survey or a poll in flash, share one link, and watch the
@@ -23,6 +24,35 @@
         <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=318875&theme=light"
              alt="FlashSurvey on Product Hunt" width="250" height="54" loading="lazy" />
       </a>
+     </div>
+
+      <!--
+        The hero's right side: a poll counting itself, which is the one thing
+        this product does. Built from SVG and CSS rather than a 3D library --
+        three.js would add roughly 150kB gzipped to a 286kB page for decoration.
+        Decorative, so it is hidden from assistive technology, and it holds
+        still under prefers-reduced-motion.
+      -->
+      <div class="tally" aria-hidden="true">
+        <div class="tally__card">
+          <div class="tally__head">
+            <span class="tally__q">Where should the offsite be?</span>
+            <span class="tally__live"><i></i>Live</span>
+          </div>
+
+          <div class="tally__row" *ngFor="let o of demo; let i = index"
+               [style.--w.%]="o.pct" [style.--d]="(i * 0.12) + 's'">
+            <span class="tally__name">{{ o.name }}</span>
+            <span class="tally__track"><span class="tally__fill"></span></span>
+            <span class="tally__pct">{{ o.pct }}%</span>
+          </div>
+
+          <div class="tally__foot">
+            <span>312 votes</span>
+            <span class="tally__tick">+1 just now</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -6,6 +6,14 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./landing.component.scss']
 })
 export class LandingComponent implements OnInit {
+  /** Illustration for the hero. Not live data. */
+  readonly demo = [
+    { name: 'Lisbon', pct: 41 },
+    { name: 'Edinburgh', pct: 28 },
+    { name: 'Krakow', pct: 19 },
+    { name: 'Remote', pct: 12 },
+  ];
+
 
   constructor() { }
 
