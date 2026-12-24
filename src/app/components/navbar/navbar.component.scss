@@ -4,16 +4,18 @@
 
 .topbar { padding-inline: var(--s-4); }
 
+// Apple's large-title pattern: actions on the top row, the page title beneath.
 .topbar__inner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  min-height: 3.5rem;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-block: var(--s-2) var(--s-3);
 }
 
+.topbar__user { order: -1; align-self: flex-end; }
+
 .topbar__title {
-  @include t.t-title2;
+  @include t.t-display;
   margin: 0;
   // Vibrancy: over translucent material, flat grey loses legibility, so this
   // sits a little heavier and at full contrast.
@@ -27,6 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
+  min-height: 2.75rem; // Apple touch target: 44px
   padding: var(--s-1) var(--s-2) var(--s-1) var(--s-1);
   background: transparent;
   border: 1px solid transparent;
