@@ -1,21 +1,154 @@
-.mt--150{
-    margin-top:-150px;
+@use '../../../../styles/type' as t;
+
+:host { display: block; }
+
+.review {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--s-5) var(--s-4) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
 }
 
-.mt--100{
-    margin-top:-100px;
+.review__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
 }
 
-.ul-no-style{
-    list-style: none;
-    li{
-        font-size: small;
-    }
+.review__logo {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--r-md);
+  object-fit: contain;
 }
 
-.form-group{
-    span{
-        font-size: small;
-        color: #32325d;
-    }
+.review__title {
+  @include t.t-title1;
+  margin: 0;
+  color: var(--c-text);
+}
+
+.review__desc {
+  @include t.t-body;
+  margin: var(--s-1) 0 0;
+  color: var(--c-text-2);
+}
+
+.review__card {
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.review__section {
+  @include t.t-title3;
+  margin: 0;
+  color: var(--c-text);
+}
+
+.review__meta {
+  @include t.t-footnote;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.review__meta-label { color: var(--c-text-3); }
+
+.review__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.review__item {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-separator);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.review__question {
+  @include t.t-title3;
+  margin: 0;
+  color: var(--c-text);
+}
+
+.review__type {
+  @include t.t-caption;
+  margin: 0;
+  color: var(--c-text-3);
+}
+
+.review__answer {
+  margin-top: var(--s-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.review__answer-label {
+  @include t.t-footnote;
+  color: var(--c-text-3);
+}
+
+.review__value {
+  @include t.t-body;
+  margin: 0;
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.review__image {
+  border-radius: var(--r-sm);
+  object-fit: cover;
+}
+
+.review__textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.review__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.review__toggle {
+  @include t.t-body;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 2.75rem;
+  color: var(--c-text);
+  cursor: pointer;
+
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--c-accent);
+  }
+}
+
+@media (max-width: 40rem) {
+  .review__actions { flex-direction: column-reverse; align-items: stretch; }
+  .review__actions .fs-btn { width: 100%; }
 }

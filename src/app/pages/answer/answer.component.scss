@@ -1,29 +1,182 @@
-.radioimage{
-  /* HIDE RADIO */
-  [type=radio],[type=checkbox] {
+@use '../../../styles/type' as t;
+
+:host { display: block; }
+
+.answer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--s-5) var(--s-4) var(--s-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.answer__progress {
+  @include t.t-footnote;
+  margin: 0;
+  color: var(--c-text-3);
+}
+
+.answer__card {
+  padding: var(--s-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.answer__question {
+  @include t.t-title2;
+  margin: 0;
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.answer__number { color: var(--c-text-3); }
+.answer__required { color: var(--c-danger); }
+
+.answer__desc {
+  @include t.t-body;
+  margin: calc(var(--s-1) * -1) 0 0;
+  color: var(--c-text-2);
+}
+
+.answer__textarea { min-height: 8rem; resize: vertical; }
+
+.answer__group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+
+  legend { padding: 0; margin-bottom: var(--s-1); }
+}
+
+// The whole row is the target: the label wraps the native input, so the
+// input stays focusable and announced without any hidden-control trick.
+.answer__option {
+  @include t.t-body;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 2.75rem;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-separator);
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+  color: var(--c-text);
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--c-accent);
+  }
+
+  &:focus-within { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+}
+
+.answer__images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--s-3);
+}
+
+.answer__image {
+  position: relative;
+  display: block;
+  padding: var(--s-2);
+  border: 2px solid var(--c-separator);
+  border-radius: var(--r-md);
+  cursor: pointer;
+
+  input {
     position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
+    top: var(--s-2);
+    left: var(--s-2);
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--c-accent);
   }
 
-
-  input[type=radio]:checked + label>img,input[type=checkbox]:checked + label>img {
-    border: 1px solid #fff;
-    box-shadow: 0 0 3px 3px #5e72e4;
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-sm);
   }
 
-  /* Stuff after this is only to make things more pretty */
-  input[type=radio] + label>img, input[type=checkbox] + label>img {
-    border: 1px dashed #444;
-    width: 300px;
-    transition: 500ms all;
+  &:focus-within { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+}
+
+.answer__range { padding: var(--s-4) var(--s-2) 0; }
+
+.answer__hint {
+  @include t.t-footnote;
+  margin: 0;
+  color: var(--c-text-3);
+}
+
+.answer__stars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.answer__star-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+}
+
+.answer__star-label { @include t.t-body; color: var(--c-text); }
+
+.answer__table-wrap { overflow-x: auto; }
+
+.answer__table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    @include t.t-footnote;
+    padding: var(--s-2);
+    text-align: center;
+    border-bottom: 1px solid var(--c-separator);
+    color: var(--c-text);
   }
 
-  input[type=radio]:checked + label>img,input[type=checkbox]:checked + label>img {
-    transform:
-      rotateZ(-10deg)
-      rotateX(10deg);
-  }
+  th[scope='row'] { text-align: left; }
+  thead th { color: var(--c-text-2); font-weight: 600; }
 
+  input {
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--c-accent);
+    cursor: pointer;
+  }
+}
+
+.answer__cell { display: inline-flex; min-width: 2.75rem; min-height: 2.75rem; align-items: center; justify-content: center; }
+
+.answer__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-separator);
+  margin-top: var(--s-2);
+}
+
+@media (max-width: 40rem) {
+  .answer__nav .fs-btn,
+  .answer__nav .fs-btn--secondary { flex: 1 1 0; }
 }
