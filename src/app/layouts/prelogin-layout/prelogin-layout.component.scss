@@ -15,7 +15,8 @@
 }
 
 // ---- chrome ---------------------------------------------------------------
-.shell__bar { padding-inline: var(--s-4); }
+// Room above the brand row, so it does not sit against the browser edge.
+.shell__bar { padding-inline: var(--s-4); padding-block: var(--s-4) var(--s-3); }
 
 .shell__bar-inner {
   display: flex;
