@@ -38,7 +38,7 @@
 // ---- list -----------------------------------------------------------------
 // One grid definition drives the header row and every poll row, so columns
 // stay aligned without a <table> that cannot reflow on a phone.
-$cols: minmax(0, 1fr) 5.5rem 7rem 7.5rem auto;
+$cols: minmax(0, 1fr) 5.5rem 7rem 7.5rem 10rem; // fixed actions width: "auto" let the header and rows disagree
 
 .polls__list {
   background: var(--c-bg-elevated);
