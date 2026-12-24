@@ -20,6 +20,11 @@ export class ApiService {
     this._API = environment.API_URL + '/';
   }
 
+  // Ends the server-side session so the token stops working at once.
+  logout() {
+    return this.http.post<void>(this._API + 'user/logout', {});
+  }
+
   deletePoll(pollid: string) {
     return this.http.delete<boolean>(this._API + `poll/delete/${pollid}`);
   }
