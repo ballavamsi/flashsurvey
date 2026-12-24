@@ -148,6 +148,8 @@ hr { border-color: var(--c-separator); }
   color: var(--c-text-on-accent);
   cursor: pointer;
   user-select: none;
+  // Buttons are often links underneath; a button never shows an underline.
+  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition:
