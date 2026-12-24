@@ -62,7 +62,11 @@
 // or opening it pushes the whole page down.
 .topbar__user { position: relative; }
 
+// Bootstrap used to hide closed dropdowns; it is gone, so hide them here.
+// ng-bootstrap adds "show" while the menu is open.
 .topbar__menu {
+  display: none;
+  &.show { display: block; }
   position: absolute;
   top: calc(100% + var(--s-1));
   right: 0;
