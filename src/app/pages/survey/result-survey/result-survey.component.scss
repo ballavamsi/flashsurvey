@@ -205,39 +205,3 @@ $respcols: minmax(0, 1fr) 7rem 7.5rem auto;
   font-weight: 600;
 }
 
-// ---- pager ----------------------------------------------------------------
-.pager {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--s-1);
-  flex-wrap: wrap;
-}
-
-.pager__btn,
-.pager__num {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding-inline: var(--s-2);
-  border: 1px solid var(--c-separator);
-  border-radius: var(--r-sm);
-  background: var(--c-bg-elevated);
-  color: var(--c-text-2);
-  font-family: inherit;
-  @include t.t-callout;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color var(--mo-response-fast) var(--mo-ease),
-    transform var(--mo-response-fast) var(--mo-ease);
-
-  &:hover:not(:disabled) { background: var(--c-fill); color: var(--c-text); }
-  &:active:not(:disabled) { transform: scale(0.97); }
-  &:disabled { opacity: 0.4; cursor: not-allowed; }
-}
-
-.pager__num.is-current {
-  background: var(--c-accent);
-  border-color: var(--c-accent);
-  color: var(--c-text-on-accent);
-}
