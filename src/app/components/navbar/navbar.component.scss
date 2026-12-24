@@ -79,3 +79,37 @@
     &:hover { background: var(--c-fill); }
   }
 }
+
+// Theme choice inside the account menu: three equal segments, the active one
+// marked by both colour and aria-pressed, so it is not colour alone.
+.topbar__theme {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-3);
+  border-top: 1px solid var(--c-separator);
+  margin-top: var(--s-1);
+}
+
+.topbar__theme-label {
+  @include t.t-footnote;
+  color: var(--c-text-3);
+}
+
+.topbar__theme button {
+  @include t.t-callout;
+  min-height: 2.75rem;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--c-text);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { background: var(--c-fill); }
+  &[aria-pressed='true'] {
+    background: var(--c-accent-wash);
+    border-color: var(--c-accent);
+    font-weight: 600;
+  }
+}

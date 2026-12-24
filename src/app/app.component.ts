@@ -14,6 +14,11 @@ export class AppComponent {
       this.displayProgressSpinner = data;
     });
 
+    // Apply the saved theme before the first paint of any page.
+    const saved = localStorage.getItem('fs-theme');
+    if (saved && saved !== 'system') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
   }
 
 }

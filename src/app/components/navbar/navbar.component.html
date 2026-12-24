@@ -15,6 +15,13 @@
 
       <div class="topbar__menu" ngbDropdownMenu>
         <a ngbDropdownItem [routerLink]="['/user-profile']">My profile</a>
+        <div class="topbar__theme" role="group" aria-label="Theme">
+          <span class="topbar__theme-label">Theme</span>
+          <button type="button" *ngFor="let t of themes" ngbDropdownItem
+                  [attr.aria-pressed]="theme === t.value" (click)="setTheme(t.value)">
+            {{ t.label }}
+          </button>
+        </div>
         <a ngbDropdownItem href="/logout">Sign out</a>
       </div>
     </div>

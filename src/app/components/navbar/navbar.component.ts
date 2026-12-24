@@ -80,6 +80,24 @@ export class NavbarComponent implements OnInit {
     return 'Dashboard';
   }
 
+  readonly themes = [
+    { value: 'system', label: 'System' },
+    { value: 'light', label: 'Light' },
+    { value: 'dark', label: 'Dark' },
+  ];
+  theme = localStorage.getItem('fs-theme') || 'system';
+
+  // "system" removes the attribute so the OS setting applies again.
+  setTheme(value: string) {
+    this.theme = value;
+    localStorage.setItem('fs-theme', value);
+    if (value === 'system') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', value);
+    }
+  }
+
   getLink(){
     var titlee = this.location.prepareExternalUrl(this.location.path());
     return titlee || '/dashboard';
