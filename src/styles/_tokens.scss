@@ -96,23 +96,25 @@
 // is lifted so it still reads on a dark ground, and semantic washes keep their
 // contrast rather than their opacity.
 @mixin dark-tokens {
-  --c-bg:            #0B0E14;
-  --c-bg-elevated:   #141922;
-  --c-bg-sunken:     #070A0F;
-  --c-fill:          rgba(255, 255, 255, 0.055);
-  --c-fill-strong:   rgba(255, 255, 255, 0.10);
+  // Surfaces step up clearly: page, then cards, then raised panels. Borders are
+  // visible on purpose, so a card reads as a separate object.
+  --c-bg:            #0E1218;
+  --c-bg-elevated:   #1A2030;
+  --c-bg-sunken:     #0A0D13;
+  --c-fill:          rgba(255, 255, 255, 0.07);
+  --c-fill-strong:   rgba(255, 255, 255, 0.14);
 
-  --c-text:          #F2F4F8;
-  --c-text-2:        #B4BDCC;
-  --c-text-3:        #8E99AB;
+  --c-text:          #F4F6FA;
+  --c-text-2:        #C3CBDA;
+  --c-text-3:        #9AA5B8;
   --c-text-on-accent:#0B0E14;
 
-  --c-separator:     rgba(255, 255, 255, 0.10);
-  --c-border:        rgba(255, 255, 255, 0.16);
+  --c-separator:     rgba(255, 255, 255, 0.14);
+  --c-border:        rgba(255, 255, 255, 0.26);
 
   --c-accent:        #8FA6FF;
   --c-accent-hover:  #A8B9FF;
-  --c-accent-wash:   rgba(143, 166, 255, 0.16);
+  --c-accent-wash:   rgba(143, 166, 255, 0.22);
 
   --c-success:       #4ED6A1;
   --c-success-wash:  rgba(78, 214, 161, 0.16);
